@@ -1,0 +1,1059 @@
+{
+ "layout": "little-endian float32. instances_env.bin: 9 per instance: px, py, pz, qx, qy, qz, qw, uniform scale, index in the untrimmed group (density fractions apply to that index against source_count); only instances inside kept_window are stored. Other files: 8 per instance without the index. three.js axes (+Y up); instance matrix = T(p) * R(q) * S(scale) applied to the prototype mesh of the same name in the glb",
+ "density_note": "every group is stored in a seeded random order, so the first k * count instances are a uniform thinning to density k (see suggested_fraction for the web budget)",
+ "frame": 1,
+ "files": {
+  "scenes/instances_env.bin": {
+   "instances": 9942,
+   "bytes": 357912
+  },
+  "scenes/instances_pov.bin": {
+   "instances": 4470,
+   "bytes": 160920
+  }
+ },
+ "groups": [
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_tetrapods",
+   "prototype": "ENV_proto_tetrapod",
+   "count": 2113,
+   "offset": 0,
+   "stride": 9,
+   "x_range_blender": [
+    -299.946198,
+    1299.812988
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.850016,
+    "scale_max": 1.099916,
+    "tilt_deg_mean": 90.568221,
+    "tilt_deg_max": 177.144484
+   },
+   "kept_window": [
+    -8,
+    760
+   ],
+   "source_count": 4359
+  },
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_grass_verge",
+   "prototype": "ENV_proto_grass",
+   "count": 4944,
+   "offset": 2113,
+   "stride": 9,
+   "x_range_blender": [
+    -299.986084,
+    1299.992432
+   ],
+   "suggested_fraction": 0.25,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.450001,
+    "scale_max": 0.999996,
+    "tilt_deg_mean": 5.266053,
+    "tilt_deg_max": 9.686835
+   },
+   "kept_window": [
+    -8,
+    80
+   ],
+   "source_count": 92798
+  },
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_grass_verge_near",
+   "prototype": "ENV_proto_grass",
+   "count": 2042,
+   "offset": 7057,
+   "stride": 9,
+   "x_range_blender": [
+    -299.989868,
+    1299.989746
+   ],
+   "suggested_fraction": 0.35,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.200005,
+    "scale_max": 0.42,
+    "tilt_deg_mean": 5.261431,
+    "tilt_deg_max": 9.6746
+   },
+   "kept_window": [
+    -8,
+    80
+   ],
+   "source_count": 36730
+  },
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_weeds_verge",
+   "prototype": "ENV_proto_weed",
+   "count": 380,
+   "offset": 9099,
+   "stride": 9,
+   "x_range_blender": [
+    -299.255859,
+    1299.990723
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.450001,
+    "scale_max": 0.79989,
+    "tilt_deg_mean": 5.22652,
+    "tilt_deg_max": 9.606088
+   },
+   "kept_window": [
+    -8,
+    80
+   ],
+   "source_count": 9359
+  },
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_grass_gutter",
+   "prototype": "ENV_proto_grass",
+   "count": 6,
+   "offset": 9479,
+   "stride": 9,
+   "x_range_blender": [
+    -48.035347,
+    1297.069702
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.351142,
+    "scale_max": 0.797396,
+    "tilt_deg_mean": 5.151214,
+    "tilt_deg_max": 9.220256
+   },
+   "kept_window": [
+    -8,
+    320
+   ],
+   "source_count": 217
+  },
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_grass_kerb",
+   "prototype": "ENV_proto_grass",
+   "count": 132,
+   "offset": 9485,
+   "stride": 9,
+   "x_range_blender": [
+    -298.937256,
+    1292.998291
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.400971,
+    "scale_max": 0.99969,
+    "tilt_deg_mean": 5.226069,
+    "tilt_deg_max": 9.39202
+   },
+   "kept_window": [
+    -8,
+    320
+   ],
+   "source_count": 574
+  },
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_grass_walk",
+   "prototype": "ENV_proto_grass",
+   "count": 280,
+   "offset": 9617,
+   "stride": 9,
+   "x_range_blender": [
+    -298.643921,
+    1299.384277
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.40077,
+    "scale_max": 0.999336,
+    "tilt_deg_mean": 5.246885,
+    "tilt_deg_max": 9.676977
+   },
+   "kept_window": [
+    -8,
+    320
+   ],
+   "source_count": 1803
+  },
+  {
+   "file": "scenes/instances_env.bin",
+   "emitter": "ENV_weeds_walk",
+   "prototype": "ENV_proto_weed",
+   "count": 45,
+   "offset": 9897,
+   "stride": 9,
+   "x_range_blender": [
+    -276.873169,
+    1288.592529
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.454242,
+    "scale_max": 0.948848,
+    "tilt_deg_mean": 5.170703,
+    "tilt_deg_max": 9.199715
+   },
+   "kept_window": [
+    -8,
+    320
+   ],
+   "source_count": 201
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_flea0",
+   "count": 0,
+   "offset": 0,
+   "stride": 9,
+   "x_range_blender": [
+    32.35458,
+    1299.867676
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.857891,
+    "scale_max": 2.596899,
+    "tilt_deg_mean": 8.212919,
+    "tilt_deg_max": 15.920777
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1215,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_flea1",
+   "count": 0,
+   "offset": 0,
+   "stride": 9,
+   "x_range_blender": [
+    34.58313,
+    1301.361816
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.850109,
+    "scale_max": 2.598361,
+    "tilt_deg_mean": 8.157952,
+    "tilt_deg_max": 15.606811
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1206,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_forb0",
+   "count": 94,
+   "offset": 0,
+   "stride": 9,
+   "x_range_blender": [
+    32.031525,
+    1299.30603
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.856671,
+    "scale_max": 2.596176,
+    "tilt_deg_mean": 8.125102,
+    "tilt_deg_max": 15.57798
+   },
+   "wind_tilt_removed": true,
+   "source_count": 629,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_forb1",
+   "count": 93,
+   "offset": 94,
+   "stride": 9,
+   "x_range_blender": [
+    33.359001,
+    1294.943481
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.852368,
+    "scale_max": 2.599327,
+    "tilt_deg_mean": 8.253966,
+    "tilt_deg_max": 15.829434
+   },
+   "wind_tilt_removed": true,
+   "source_count": 631,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_grass0",
+   "count": 309,
+   "offset": 187,
+   "stride": 9,
+   "x_range_blender": [
+    32.857094,
+    1301.146973
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.850174,
+    "scale_max": 2.599769,
+    "tilt_deg_mean": 8.295544,
+    "tilt_deg_max": 15.880604
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1744,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_grass1",
+   "count": 346,
+   "offset": 496,
+   "stride": 9,
+   "x_range_blender": [
+    32.586842,
+    1300.909912
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.852794,
+    "scale_max": 2.597962,
+    "tilt_deg_mean": 8.245492,
+    "tilt_deg_max": 16.030396
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1792,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_grass2",
+   "count": 295,
+   "offset": 842,
+   "stride": 9,
+   "x_range_blender": [
+    32.546848,
+    1301.039673
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.850042,
+    "scale_max": 2.598985,
+    "tilt_deg_mean": 8.309666,
+    "tilt_deg_max": 15.962941
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1778,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_grass3",
+   "count": 335,
+   "offset": 1137,
+   "stride": 9,
+   "x_range_blender": [
+    32.728222,
+    1301.136841
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.851273,
+    "scale_max": 2.599542,
+    "tilt_deg_mean": 8.236016,
+    "tilt_deg_max": 15.875125
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1800,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_short0",
+   "count": 83,
+   "offset": 1472,
+   "stride": 9,
+   "x_range_blender": [
+    34.611115,
+    1289.780151
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.852811,
+    "scale_max": 2.598083,
+    "tilt_deg_mean": 8.306226,
+    "tilt_deg_max": 15.804266
+   },
+   "wind_tilt_removed": true,
+   "source_count": 594,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge",
+   "prototype": "SHOT_pov_p_short1",
+   "count": 85,
+   "offset": 1555,
+   "stride": 9,
+   "x_range_blender": [
+    35.632618,
+    1300.669312
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.850087,
+    "scale_max": 2.591904,
+    "tilt_deg_mean": 8.276417,
+    "tilt_deg_max": 15.955397
+   },
+   "wind_tilt_removed": true,
+   "source_count": 566,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge_edge",
+   "prototype": "SHOT_pov_p_flea0",
+   "count": 0,
+   "offset": 1640,
+   "stride": 9,
+   "x_range_blender": [
+    36.109539,
+    1272.057251
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.953897,
+    "scale_max": 2.694368,
+    "tilt_deg_mean": 8.527096,
+    "tilt_deg_max": 15.491116
+   },
+   "wind_tilt_removed": true,
+   "source_count": 282,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge_edge",
+   "prototype": "SHOT_pov_p_flea1",
+   "count": 0,
+   "offset": 1640,
+   "stride": 9,
+   "x_range_blender": [
+    35.155502,
+    1299.817383
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.951267,
+    "scale_max": 2.697861,
+    "tilt_deg_mean": 8.23656,
+    "tilt_deg_max": 15.030664
+   },
+   "wind_tilt_removed": true,
+   "source_count": 287,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge_edge",
+   "prototype": "SHOT_pov_p_grass0",
+   "count": 132,
+   "offset": 1640,
+   "stride": 9,
+   "x_range_blender": [
+    33.432587,
+    1300.987915
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.951998,
+    "scale_max": 2.690899,
+    "tilt_deg_mean": 8.339735,
+    "tilt_deg_max": 15.50667
+   },
+   "wind_tilt_removed": true,
+   "source_count": 578,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge_edge",
+   "prototype": "SHOT_pov_p_grass1",
+   "count": 229,
+   "offset": 1772,
+   "stride": 9,
+   "x_range_blender": [
+    32.309631,
+    1300.151001
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.950915,
+    "scale_max": 2.698088,
+    "tilt_deg_mean": 8.134259,
+    "tilt_deg_max": 16.017706
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1159,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge_edge",
+   "prototype": "SHOT_pov_p_grass2",
+   "count": 118,
+   "offset": 2001,
+   "stride": 9,
+   "x_range_blender": [
+    34.247208,
+    1264.097168
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.950268,
+    "scale_max": 2.68824,
+    "tilt_deg_mean": 8.202082,
+    "tilt_deg_max": 14.960749
+   },
+   "wind_tilt_removed": true,
+   "source_count": 568,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_verge_edge",
+   "prototype": "SHOT_pov_p_grass3",
+   "count": 231,
+   "offset": 2119,
+   "stride": 9,
+   "x_range_blender": [
+    32.312775,
+    1294.424927
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.951583,
+    "scale_max": 2.699531,
+    "tilt_deg_mean": 8.272481,
+    "tilt_deg_max": 16.05725
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1207,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_flea0",
+   "count": 0,
+   "offset": 2350,
+   "stride": 9,
+   "x_range_blender": [
+    33.170074,
+    1298.522583
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0.000001,
+    "scale_min": 0.802507,
+    "scale_max": 2.499037,
+    "tilt_deg_mean": 6.719281,
+    "tilt_deg_max": 12.750911
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1282,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_forb0",
+   "count": 126,
+   "offset": 2350,
+   "stride": 9,
+   "x_range_blender": [
+    32.46418,
+    1296.721924
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.800424,
+    "scale_max": 2.497788,
+    "tilt_deg_mean": 6.629821,
+    "tilt_deg_max": 12.387164
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1290,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_forb1",
+   "count": 115,
+   "offset": 2476,
+   "stride": 9,
+   "x_range_blender": [
+    32.312065,
+    1298.307373
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.80326,
+    "scale_max": 2.498759,
+    "tilt_deg_mean": 6.62854,
+    "tilt_deg_max": 12.809531
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1302,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_grass0",
+   "count": 354,
+   "offset": 2591,
+   "stride": 9,
+   "x_range_blender": [
+    32.136967,
+    1301.356445
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.800894,
+    "scale_max": 2.499725,
+    "tilt_deg_mean": 6.730858,
+    "tilt_deg_max": 12.670498
+   },
+   "wind_tilt_removed": true,
+   "source_count": 2520,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_grass1",
+   "count": 361,
+   "offset": 2945,
+   "stride": 9,
+   "x_range_blender": [
+    33.768822,
+    1301.720947
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.80029,
+    "scale_max": 2.499357,
+    "tilt_deg_mean": 6.712982,
+    "tilt_deg_max": 12.802499
+   },
+   "wind_tilt_removed": true,
+   "source_count": 2487,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_grass2",
+   "count": 361,
+   "offset": 3306,
+   "stride": 9,
+   "x_range_blender": [
+    32.575386,
+    1301.848389
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.80083,
+    "scale_max": 2.499608,
+    "tilt_deg_mean": 6.666177,
+    "tilt_deg_max": 12.804057
+   },
+   "wind_tilt_removed": true,
+   "source_count": 2559,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_grass3",
+   "count": 373,
+   "offset": 3667,
+   "stride": 9,
+   "x_range_blender": [
+    32.397789,
+    1298.280518
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0.000001,
+    "scale_min": 0.800726,
+    "scale_max": 2.498005,
+    "tilt_deg_mean": 6.722065,
+    "tilt_deg_max": 12.577957
+   },
+   "wind_tilt_removed": true,
+   "source_count": 2456,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_short0",
+   "count": 134,
+   "offset": 4040,
+   "stride": 9,
+   "x_range_blender": [
+    32.226845,
+    1300.718872
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.800512,
+    "scale_max": 2.495373,
+    "tilt_deg_mean": 6.688393,
+    "tilt_deg_max": 12.722006
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1238,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope",
+   "prototype": "SHOT_pov_p_short1",
+   "count": 104,
+   "offset": 4174,
+   "stride": 9,
+   "x_range_blender": [
+    32.308697,
+    1300.76001
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.800257,
+    "scale_max": 2.495221,
+    "tilt_deg_mean": 6.633183,
+    "tilt_deg_max": 12.399369
+   },
+   "wind_tilt_removed": true,
+   "source_count": 1199,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope_shrubs",
+   "prototype": "SHOT_pov_p_shrub0",
+   "count": 28,
+   "offset": 4278,
+   "stride": 9,
+   "x_range_blender": [
+    35.184837,
+    1298.998047
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.604525,
+    "scale_max": 1.292225,
+    "tilt_deg_mean": 1.257636,
+    "tilt_deg_max": 2.189185
+   },
+   "wind_tilt_removed": true,
+   "source_count": 255,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_slope_shrubs",
+   "prototype": "SHOT_pov_p_shrub1",
+   "count": 35,
+   "offset": 4306,
+   "stride": 9,
+   "x_range_blender": [
+    37.875534,
+    1300.024902
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.601093,
+    "scale_max": 1.296786,
+    "tilt_deg_mean": 1.258348,
+    "tilt_deg_max": 2.317402
+   },
+   "wind_tilt_removed": true,
+   "source_count": 236,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_crest",
+   "prototype": "SHOT_pov_p_shrub0",
+   "count": 31,
+   "offset": 4341,
+   "stride": 9,
+   "x_range_blender": [
+    34.099792,
+    1301.648315
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.758068,
+    "scale_max": 1.347319,
+    "tilt_deg_mean": 0.496078,
+    "tilt_deg_max": 0.932698
+   },
+   "wind_tilt_removed": true,
+   "source_count": 216,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_crest",
+   "prototype": "SHOT_pov_p_shrub1",
+   "count": 20,
+   "offset": 4372,
+   "stride": 9,
+   "x_range_blender": [
+    37.724033,
+    1298.363159
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.750265,
+    "scale_max": 1.349289,
+    "tilt_deg_mean": 0.489636,
+    "tilt_deg_max": 0.955367
+   },
+   "wind_tilt_removed": true,
+   "source_count": 208,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_crest",
+   "prototype": "SHOT_pov_p_tree0",
+   "count": 23,
+   "offset": 4392,
+   "stride": 9,
+   "x_range_blender": [
+    67.573669,
+    1300.3396
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.751561,
+    "scale_max": 1.346326,
+    "tilt_deg_mean": 0.491953,
+    "tilt_deg_max": 0.909431
+   },
+   "wind_tilt_removed": true,
+   "source_count": 221,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_crest",
+   "prototype": "SHOT_pov_p_tree1",
+   "count": 25,
+   "offset": 4415,
+   "stride": 9,
+   "x_range_blender": [
+    36.242462,
+    1291.880615
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.752486,
+    "scale_max": 1.349787,
+    "tilt_deg_mean": 0.486652,
+    "tilt_deg_max": 0.912741
+   },
+   "wind_tilt_removed": true,
+   "source_count": 232,
+   "kept_rule": "64536633"
+  },
+  {
+   "file": "scenes/instances_pov.bin",
+   "emitter": "SHOT_pov_crest",
+   "prototype": "SHOT_pov_p_tree2",
+   "count": 30,
+   "offset": 4440,
+   "stride": 9,
+   "x_range_blender": [
+    36.861076,
+    1301.803467
+   ],
+   "suggested_fraction": 1,
+   "stats": {
+    "nonuniform_scale_max": 0,
+    "scale_min": 0.751009,
+    "scale_max": 1.341513,
+    "tilt_deg_mean": 0.491342,
+    "tilt_deg_max": 0.899784
+   },
+   "wind_tilt_removed": true,
+   "source_count": 247,
+   "kept_rule": "64536633"
+  }
+ ],
+ "arrays": [
+  {
+   "node": "ENV_guardrail",
+   "file": "models/env.glb",
+   "count": 401,
+   "offset_blender": [
+    4,
+    0,
+    0
+   ],
+   "offset_three": [
+    4,
+    0,
+    0
+   ],
+   "origin_blender": [
+    -300,
+    0,
+    0
+   ],
+   "origin_three": [
+    -300,
+    0,
+    0
+   ],
+   "unit_tris": 274
+  },
+  {
+   "node": "ENV_poles",
+   "file": "models/env.glb",
+   "count": 22,
+   "offset_blender": [
+    70,
+    0,
+    0
+   ],
+   "offset_three": [
+    70,
+    0,
+    0
+   ],
+   "origin_blender": [
+    -293,
+    -9,
+    0
+   ],
+   "origin_three": [
+    -293,
+    0,
+    9
+   ],
+   "unit_tris": 2988
+  },
+  {
+   "node": "SHOT_pov_poles",
+   "file": "models/env.glb",
+   "count": 19,
+   "offset_blender": [
+    70,
+    0,
+    0
+   ],
+   "offset_three": [
+    70,
+    0,
+    0
+   ],
+   "origin_blender": [
+    7.03,
+    -8.25,
+    0
+   ],
+   "origin_three": [
+    7.03,
+    0,
+    8.25
+   ],
+   "unit_tris": 2988
+  },
+  {
+   "node": "SHOT_pov_pole_parts",
+   "file": "models/env.glb",
+   "count": 19,
+   "offset_blender": [
+    70,
+    0,
+    0
+   ],
+   "offset_three": [
+    70,
+    0,
+    0
+   ],
+   "origin_blender": [
+    7.03,
+    -8.25,
+    0
+   ],
+   "origin_three": [
+    7.03,
+    0,
+    8.25
+   ],
+   "unit_tris": 140
+  }
+ ]
+}

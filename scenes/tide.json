@@ -1,0 +1,91 @@
+{
+ "note": "contact = distance (m) from the water surface point to the nearest tetrapod / the seawall face; beyond y_max the value is min(60, y - wall_y)",
+ "wall_y": 2.8,
+ "y_max": 14.0,
+ "s01": {
+  "file": "scenes/contact_s01.r16f.bin",
+  "width": 676,
+  "height": 81,
+  "x": [
+   -5.0,
+   130.0000000000001
+  ],
+  "y": [
+   2.4,
+   14.399999999999993
+  ],
+  "layout": "half float, row 0 = lowest y (Blender +Y = sea), column 0 = lowest x",
+  "source_grid": [
+   676,
+   278
+  ],
+  "source_x": [
+   -5.0,
+   130.0
+  ],
+  "source_y": [
+   2.4000000953674316,
+   75.0
+  ],
+  "level": -1.5,
+  "ocean": {
+   "size": 1.0,
+   "spatial_size": 170,
+   "resolution": 20,
+   "wind_velocity": 8.5,
+   "wave_scale": 1.149999976158142,
+   "wave_scale_min": 0.019999999552965164,
+   "choppiness": 1.149999976158142,
+   "depth": 40.0,
+   "damping": 0.75,
+   "wave_alignment": 0.75,
+   "wave_direction": -1.5707963705062866,
+   "random_seed": 4,
+   "spectrum": "PHILLIPS"
+  },
+  "material": "SHOT_sea_tide"
+ },
+ "s03": {
+  "file": "scenes/contact_s03.r16f.bin",
+  "width": 1201,
+  "height": 81,
+  "x": [
+   45.0,
+   345.0
+  ],
+  "y": [
+   2.4,
+   14.399999999999993
+  ],
+  "layout": "half float, row 0 = lowest y (Blender +Y = sea), column 0 = lowest x",
+  "source_grid": [
+   591,
+   354
+  ],
+  "source_x": [
+   45.0,
+   760.0
+  ],
+  "source_y": [
+   2.4000000953674316,
+   220.0
+  ],
+  "level": -1.5,
+  "ocean": {
+   "size": 1.0,
+   "spatial_size": 170,
+   "resolution": 20,
+   "wind_velocity": 8.5,
+   "wave_scale": 1.149999976158142,
+   "wave_scale_min": 0.019999999552965164,
+   "choppiness": 1.149999976158142,
+   "depth": 40.0,
+   "damping": 0.75,
+   "wave_alignment": 0.75,
+   "wave_direction": -1.5707963705062866,
+   "random_seed": 4,
+   "spectrum": "PHILLIPS"
+  },
+  "material": "SHOT_pov_sea_water"
+ }
+}

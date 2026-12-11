@@ -1,0 +1,126 @@
+{
+ "source": "blender/hdri/sunflowers_8k.exr",
+ "rotation_deg": 105.0,
+ "drop": 0.075,
+ "haze": {
+  "colour": [
+   0.62,
+   0.74,
+   0.86
+  ],
+  "lo": 0.0026179908874179934,
+  "hi": 0.015707317311820675
+ },
+ "sun": {
+  "direction_three": [
+   -0.5978316932078575,
+   0.6409492654709682,
+   0.48143670995100957
+  ],
+  "irradiance": [
+   5.233107008326581,
+   4.105586475826784,
+   2.3113121384796353
+  ],
+  "elevation_deg": 39.86264030681746,
+  "image_uv": [
+   0.6004315031562485,
+   0.7389257737658179
+  ],
+  "pixels": 987
+ },
+ "sky_horizontal_irradiance": [
+  1.334042657083493,
+  1.4443177963931302,
+  1.441364563471871
+ ],
+ "env": {
+  "file": "sky/env_r105.rgba16f.bin",
+  "width": 1024,
+  "height": 512,
+  "layout": "equirect, row 0 = straight down, u = atan2(z, x) / 2pi + 0.5 in three.js axes, sun removed, lower hemisphere = ground estimate"
+ },
+ "crop": {
+  "file": "sky/sky_r105_crop.rgba16f.bin",
+  "width": 952,
+  "height": 714,
+  "azimuth_deg": [
+   -17.0,
+   17.0
+  ],
+  "elevation_deg": [
+   -1.5,
+   24.0
+  ],
+  "layout": "row 0 = lowest elevation, azimuth measured from -Z toward +X in three.js axes, world as rendered (mapping, drop, haze band)"
+ },
+ "clear": {
+  "file": "sky/sky_r105_clear.rgba16f.bin",
+  "width": 512,
+  "height": 256,
+  "layout": "equirect as env, cloud-free sky fitted to the HDRI (per-elevation harmonics in azimuth), the base of the whole dome"
+ },
+ "clouds": [
+  {
+   "file": "sky/sky_cloud_s02.rgba16f.bin",
+   "width": 1836,
+   "height": 567,
+   "azimuth_deg": [
+    -17.0,
+    17.0
+   ],
+   "elevation_deg": [
+    -1.5,
+    9.0
+   ],
+   "anchor_deg": -0.5,
+   "top_deg": 5.65,
+   "scene": "s02",
+   "layout": "premultiplied RGBA cumulonimbus only (tone, haze), alpha feathered to 0 at the top and side edges, row 0 = lowest elevation; a window on the shared sky dome, drawn over the clear sky in every scene that lists it"
+  },
+  {
+   "file": "sky/sky_cloud_s03.rgba16f.bin",
+   "width": 1892,
+   "height": 550,
+   "azimuth_deg": [
+    47.0,
+    133.0
+   ],
+   "elevation_deg": [
+    -3.0,
+    22.0
+   ],
+   "anchor_deg": 80.0,
+   "top_deg": 14.18,
+   "scene": "s03",
+   "layout": "premultiplied RGBA cumulonimbus only (tone, haze), alpha feathered to 0 at the top and side edges, row 0 = lowest elevation; a window on the shared sky dome, drawn over the clear sky in every scene that lists it"
+  }
+ ],
+ "land": {
+  "file": "sky/sky_land_s02.rgba16f.bin",
+  "width": 1836,
+  "height": 185,
+  "azimuth_deg": [
+   -17.0,
+   17.0
+  ],
+  "elevation_deg": [
+   -1.5,
+   1.9259259259259256
+  ],
+  "layout": "premultiplied RGBA far landforms, town, ships with their haze, drawn over the clouds, row 0 = lowest elevation"
+ },
+ "ferry": {
+  "file": "sky/s02-ferry.rgba16f.bin",
+  "width": 80,
+  "height": 16,
+  "azimuth_deg": [
+   0.7777777777777778,
+   2.259259259259259
+  ],
+  "elevation_deg": [
+   -0.0185185185185186,
+   0.2777777777777777
+  ]
+ }
+}

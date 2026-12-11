@@ -1,0 +1,44 @@
+{
+ "source": "blender/hdri/sunflowers_8k.exr",
+ "rotation_deg": -56.0,
+ "drop": 0.075,
+ "haze": {
+  "colour": [
+   0.62,
+   0.74,
+   0.86
+  ],
+  "lo": 0.0026179908874179934,
+  "hi": 0.015707317311820675
+ },
+ "sun": {
+  "direction_three": [
+   0.7220014321566968,
+   0.6409492654709682,
+   -0.2605723912004208
+  ],
+  "irradiance": [
+   5.233107008326581,
+   4.105586475826784,
+   2.3113121384796353
+  ],
+  "elevation_deg": 39.86264030681746,
+  "image_uv": [
+   0.6004315031562485,
+   0.7389257737658179
+  ],
+  "pixels": 987
+ },
+ "sky_horizontal_irradiance": [
+  1.334042657083429,
+  1.4443177963931,
+  1.4413645634718224
+ ],
+ "env": {
+  "file": "sky/env_rm56.rgba16f.bin",
+  "width": 1024,
+  "height": 512,
+  "layout": "equirect, row 0 = straight down, u = atan2(z, x) / 2pi + 0.5 in three.js axes, sun removed, lower hemisphere = ground estimate"
+ },
+ "crop": null
+}

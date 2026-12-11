@@ -1,0 +1,5666 @@
+{
+ "meta": {
+  "source": "blender/work/video_v1.blend",
+  "blender": "5.2.2 LTS",
+  "fps": 24.0,
+  "resolution": [
+   1280,
+   720
+  ],
+  "axes": "arrays named *_three / position / quaternion use three.js axes: (x_B, z_B, -y_B), +Y up, quaternion xyzw; everything else (formulas, locations, euler angles) is in Blender axes: +X travel, +Y sea, +Z up",
+  "units": "metres, radians unless the key ends in _deg",
+  "camera_note": "camera position / quaternion can be set on a THREE.PerspectiveCamera directly (looks down -Z, +Y up); lens: camera.filmGauge = sensor_width_mm; camera.setFocalLength(lens_mm) (horizontal fit)"
+ },
+ "travel": {
+  "speed_m_per_s": 4.1469023027385274,
+  "per_frame_m": 0.17278759594743864,
+  "formula": "x_bike = x0 + (frame - 1) * per_frame_m",
+  "direction_blender": [
+   1,
+   0,
+   0
+  ],
+  "direction_three": [
+   1,
+   0,
+   0
+  ]
+ },
+ "view": {
+  "view_transform": "AgX",
+  "look": "None",
+  "exposure": 0.0,
+  "gamma": 1.0,
+  "cycles_film_exposure_saved": 1.0,
+  "look_pre_exposure_ev": -0.5,
+  "note": "film_exposure is a linear multiplier on scene radiance (per-shot override in shots.*.cycles); the look tree then applies 2^(view exposure - 0.5) before the optics stage"
+ },
+ "world": {
+  "name": "SKY_world",
+  "strength": 1.0,
+  "mapping_rotation_deg": [
+   0.0,
+   0.0,
+   105.0
+  ],
+  "mapping_location": [
+   0.0,
+   0.0,
+   0.075
+  ],
+  "image": "sunflowers_8k.exr",
+  "nodes": [
+   {
+    "name": "\u30ef\u30fc\u30eb\u30c9\u51fa\u529b",
+    "type": "ShaderNodeOutputWorld",
+    "inputs": [
+     {
+      "i": 0,
+      "name": "Surface",
+      "from": "\u80cc\u666f",
+      "out": 0,
+      "out_name": "Background"
+     }
+    ]
+   },
+   {
+    "name": "\u80cc\u666f",
+    "type": "ShaderNodeBackground",
+    "inputs": [
+     {
+      "i": 0,
+      "name": "Color",
+      "from": "\u30df\u30c3\u30af\u30b9",
+      "out": 2,
+      "out_name": "Result"
+     },
+     {
+      "i": 1,
+      "name": "Strength",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "name": "\u30c6\u30af\u30b9\u30c1\u30e3\u5ea7\u6a19",
+    "type": "ShaderNodeTexCoord",
+    "inputs": []
+   },
+   {
+    "name": "\u30de\u30c3\u30d4\u30f3\u30b0",
+    "type": "ShaderNodeMapping",
+    "props": {
+     "vector_type": "POINT"
+    },
+    "inputs": [
+     {
+      "i": 0,
+      "name": "Vector",
+      "from": "\u30c6\u30af\u30b9\u30c1\u30e3\u5ea7\u6a19",
+      "out": 0,
+      "out_name": "Generated"
+     },
+     {
+      "i": 1,
+      "name": "Location",
+      "value": [
+       0.0,
+       0.0,
+       0.075
+      ]
+     },
+     {
+      "i": 2,
+      "name": "Rotation",
+      "value": [
+       0.0,
+       0.0,
+       1.832596
+      ]
+     },
+     {
+      "i": 3,
+      "name": "Scale",
+      "value": [
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   {
+    "name": "\u74b0\u5883\u30c6\u30af\u30b9\u30c1\u30e3",
+    "type": "ShaderNodeTexEnvironment",
+    "inputs": [
+     {
+      "i": 0,
+      "name": "Vector",
+      "from": "\u30de\u30c3\u30d4\u30f3\u30b0",
+      "out": 0,
+      "out_name": "Vector"
+     }
+    ]
+   },
+   {
+    "name": "XYZ\u5206\u96e2",
+    "type": "ShaderNodeSeparateXYZ",
+    "inputs": [
+     {
+      "i": 0,
+      "name": "Vector",
+      "from": "\u30c6\u30af\u30b9\u30c1\u30e3\u5ea7\u6a19",
+      "out": 0,
+      "out_name": "Generated"
+     }
+    ]
+   },
+   {
+    "name": "\u7bc4\u56f2\u30de\u30c3\u30d4\u30f3\u30b0",
+    "type": "ShaderNodeMapRange",
+    "props": {
+     "data_type": "FLOAT",
+     "interpolation_type": "SMOOTHSTEP",
+     "clamp": true
+    },
+    "inputs": [
+     {
+      "i": 0,
+      "name": "Value",
+      "from": "XYZ\u5206\u96e2",
+      "out": 2,
+      "out_name": "Z"
+     },
+     {
+      "i": 1,
+      "name": "From Min",
+      "value": 0.002618
+     },
+     {
+      "i": 2,
+      "name": "From Max",
+      "value": 0.015707
+     },
+     {
+      "i": 3,
+      "name": "To Min",
+      "value": 0.0
+     },
+     {
+      "i": 4,
+      "name": "To Max",
+      "value": 1.0
+     }
+    ]
+   },
+   {
+    "name": "\u30df\u30c3\u30af\u30b9",
+    "type": "ShaderNodeMix",
+    "props": {
+     "blend_type": "MIX",
+     "data_type": "RGBA",
+     "clamp_factor": true,
+     "clamp_result": false
+    },
+    "inputs": [
+     {
+      "i": 0,
+      "name": "Factor",
+      "from": "\u7bc4\u56f2\u30de\u30c3\u30d4\u30f3\u30b0",
+      "out": 0,
+      "out_name": "Result"
+     },
+     {
+      "i": 6,
+      "name": "A",
+      "value": [
+       0.62,
+       0.74,
+       0.86,
+       1.0
+      ]
+     },
+     {
+      "i": 7,
+      "name": "B",
+      "from": "\u74b0\u5883\u30c6\u30af\u30b9\u30c1\u30e3",
+      "out": 0,
+      "out_name": "Color"
+     }
+    ]
+   }
+  ]
+ },
+ "shots": {
+  "s01": {
+   "camera": {
+    "name": "SHOT_s01_cam",
+    "lens_mm": 135.0,
+    "sensor_width_mm": 36.0,
+    "sensor_height_mm": 24.0,
+    "sensor_fit": "HORIZONTAL",
+    "clip_start": 0.05,
+    "clip_end": 120000.0,
+    "shift": [
+     0.0,
+     0.0
+    ],
+    "dof": {
+     "use": true,
+     "focus_distance": 90.0,
+     "focus_object": null,
+     "fstop": 2.8,
+     "blades": 7,
+     "blade_rotation_deg": 12.0,
+     "ratio": 1.0
+    },
+    "parent": null,
+    "local": {
+     "location": [
+      -39.307144,
+      -45.845196,
+      25.607361
+     ],
+     "rotation_euler_deg": [
+      74.687511,
+      -4e-06,
+      -58.611199
+     ],
+     "rotation_mode": "XYZ"
+    },
+    "moving": false,
+    "matrix_world_blender_rows": [
+     [
+      0.520843,
+      0.225435,
+      -0.823348,
+      -39.307144
+     ],
+     [
+      -0.853653,
+      0.137546,
+      -0.502353,
+      -45.845196
+     ],
+     [
+      0.0,
+      0.9645,
+      0.264083,
+      25.607361
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "position": [
+     -39.307144,
+     25.607361,
+     45.845196
+    ],
+    "quaternion": [
+     -0.116179,
+     -0.485104,
+     -0.065211,
+     0.864248
+    ],
+    "world_rotation_euler_deg": [
+     74.687511,
+     -4e-06,
+     -58.611199
+    ]
+   },
+   "x0": 30.0,
+   "frames": [
+    1,
+    48
+   ],
+   "motion_gain": 0.0,
+   "motion_blur": true,
+   "shutter": 0.5,
+   "sky_rot_deg": -56.0,
+   "sky_rot_is_override": true,
+   "cycles": {
+    "film_exposure": 0.7846,
+    "sample_clamp_direct": 0.0,
+    "sample_clamp_indirect": 10.0,
+    "blur_glossy": 1.0
+   },
+   "world_cycles": {},
+   "film_exposure": 0.7846,
+   "show": [
+    "SHOT_s01_props",
+    "SHOT_s01_tide"
+   ],
+   "hide": [
+    "ENV_poles",
+    "ENV_sea",
+    "ENV_sea_far",
+    "ENV_beach"
+   ],
+   "sets": [],
+   "resolved": {
+    "SHOT_s01_props": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_s01_twig_BL00",
+      "SHOT_s01_twig_BL02",
+      "SHOT_s01_twig_BL03",
+      "SHOT_s01_twig_BL05",
+      "SHOT_s01_twig_BL06",
+      "SHOT_s01_twig_R00",
+      "SHOT_s01_twig_R02",
+      "SHOT_s01_twig_R04",
+      "SHOT_s01_twig_R06",
+      "SHOT_s01_twig_R08",
+      "SHOT_s01_twig_R10",
+      "SHOT_s01_twig_TL00",
+      "SHOT_s01_twig_TL01",
+      "SHOT_s01_twig_TL02",
+      "SHOT_s01_twig_TL03"
+     ]
+    },
+    "SHOT_s01_tide": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_sea_tide",
+      "SHOT_sea_tide_out"
+     ]
+    },
+    "ENV_poles": {
+     "kind": "collection",
+     "objects": [
+      "ENV_poles"
+     ]
+    },
+    "ENV_sea": {
+     "kind": "collection",
+     "objects": [
+      "ENV_sea",
+      "ENV_sea_far"
+     ]
+    },
+    "ENV_sea_far": {
+     "kind": "object",
+     "objects": [
+      "ENV_sea_far"
+     ]
+    },
+    "ENV_beach": {
+     "kind": "object",
+     "objects": [
+      "ENV_beach"
+     ]
+    }
+   },
+   "note": "135 mm, high angle through leaves, riders lower-left -> past centre toward upper right",
+   "other_sets": [],
+   "visible_nodes": {
+    "models/env.glb": {
+     "ENV_road": true,
+     "ENV_gutter": true,
+     "ENV_seawall": true,
+     "ENV_guardrail": true,
+     "ENV_poles": false,
+     "ENV_beach": false,
+     "ENV_headland_E": true,
+     "ENV_headland_W": true,
+     "ENV_land": true,
+     "ENV_land_far": true,
+     "ENV_proto_tetrapod": true,
+     "ENV_proto_grass": true,
+     "ENV_proto_weed": true,
+     "SHOT_pov_bank": false,
+     "SHOT_pov_poles": false,
+     "SHOT_pov_pole_parts": false
+    },
+    "models/veg_pov_proto.glb": {
+     "SHOT_pov_p_flea0": false,
+     "SHOT_pov_p_flea1": false,
+     "SHOT_pov_p_forb0": false,
+     "SHOT_pov_p_forb1": false,
+     "SHOT_pov_p_grass0": false,
+     "SHOT_pov_p_grass1": false,
+     "SHOT_pov_p_grass2": false,
+     "SHOT_pov_p_grass3": false,
+     "SHOT_pov_p_short0": false,
+     "SHOT_pov_p_short1": false,
+     "SHOT_pov_p_shrub0": false,
+     "SHOT_pov_p_shrub1": false,
+     "SHOT_pov_p_tree0": false,
+     "SHOT_pov_p_tree1": false,
+     "SHOT_pov_p_tree2": false
+    },
+    "models/s01_props.glb": {
+     "SHOT_s01_twig_BL00": true,
+     "SHOT_s01_twig_BL02": true,
+     "SHOT_s01_twig_BL03": true,
+     "SHOT_s01_twig_BL05": true,
+     "SHOT_s01_twig_BL06": true,
+     "SHOT_s01_twig_R00": true,
+     "SHOT_s01_twig_R02": true,
+     "SHOT_s01_twig_R04": true,
+     "SHOT_s01_twig_R06": true,
+     "SHOT_s01_twig_R08": true,
+     "SHOT_s01_twig_R10": true,
+     "SHOT_s01_twig_TL00": true,
+     "SHOT_s01_twig_TL01": true,
+     "SHOT_s01_twig_TL02": true,
+     "SHOT_s01_twig_TL03": true
+    }
+   },
+   "visible_instance_groups": {
+    "ENV_tetrapods": true,
+    "ENV_grass_verge": true,
+    "ENV_grass_verge_near": true,
+    "ENV_weeds_verge": true,
+    "ENV_grass_gutter": true,
+    "ENV_grass_kerb": true,
+    "ENV_grass_walk": true,
+    "ENV_weeds_walk": true,
+    "SHOT_pov_verge": false,
+    "SHOT_pov_verge_edge": false,
+    "SHOT_pov_slope": false,
+    "SHOT_pov_slope_shrubs": false,
+    "SHOT_pov_crest": false
+   },
+   "visible_arrays": {
+    "ENV_guardrail": true,
+    "ENV_poles": false,
+    "SHOT_pov_poles": false,
+    "SHOT_pov_pole_parts": false
+   },
+   "material_swaps": []
+  },
+  "s02": {
+   "camera": {
+    "name": "SHOT_s02_cam",
+    "lens_mm": 85.0,
+    "sensor_width_mm": 36.0,
+    "sensor_height_mm": 24.0,
+    "sensor_fit": "HORIZONTAL",
+    "clip_start": 0.05,
+    "clip_end": 120000.0,
+    "shift": [
+     0.0,
+     0.0
+    ],
+    "dof": {
+     "use": true,
+     "focus_distance": 54.0,
+     "focus_object": null,
+     "fstop": 2.8,
+     "blades": 7,
+     "blade_rotation_deg": 12.0,
+     "ratio": 1.0
+    },
+    "parent": null,
+    "local": {
+     "location": [
+      39.560509,
+      -54.0,
+      3.8
+     ],
+     "rotation_euler_deg": [
+      90.000003,
+      0.0,
+      0.0
+     ],
+     "rotation_mode": "XYZ"
+    },
+    "moving": false,
+    "matrix_world_blender_rows": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      39.560509
+     ],
+     [
+      0.0,
+      -0.0,
+      -1.0,
+      -54.0
+     ],
+     [
+      0.0,
+      1.0,
+      -0.0,
+      3.8
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "position": [
+     39.560509,
+     3.8,
+     54.0
+    ],
+    "quaternion": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "world_rotation_euler_deg": [
+     90.000003,
+     -0.0,
+     0.0
+    ]
+   },
+   "x0": 35.5,
+   "frames": [
+    1,
+    48
+   ],
+   "motion_gain": 0.0,
+   "motion_blur": true,
+   "shutter": 0.5,
+   "sky_rot_deg": 105.0,
+   "sky_rot_is_override": false,
+   "cycles": {},
+   "world_cycles": {},
+   "film_exposure": 1.0,
+   "show": [],
+   "hide": [
+    "SHOT_s01_props",
+    "SHOT_s01_tide",
+    "ENV_poles"
+   ],
+   "sets": [
+    {
+     "obj": "ENV_sea",
+     "slot": 0,
+     "material": "SHOT_sea_s02"
+    },
+    {
+     "obj": "ENV_sea_far",
+     "slot": 0,
+     "material": "SHOT_sea_s02"
+    }
+   ],
+   "resolved": {
+    "SHOT_s01_props": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_s01_twig_BL00",
+      "SHOT_s01_twig_BL02",
+      "SHOT_s01_twig_BL03",
+      "SHOT_s01_twig_BL05",
+      "SHOT_s01_twig_BL06",
+      "SHOT_s01_twig_R00",
+      "SHOT_s01_twig_R02",
+      "SHOT_s01_twig_R04",
+      "SHOT_s01_twig_R06",
+      "SHOT_s01_twig_R08",
+      "SHOT_s01_twig_R10",
+      "SHOT_s01_twig_TL00",
+      "SHOT_s01_twig_TL01",
+      "SHOT_s01_twig_TL02",
+      "SHOT_s01_twig_TL03"
+     ]
+    },
+    "SHOT_s01_tide": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_sea_tide",
+      "SHOT_sea_tide_out"
+     ]
+    },
+    "ENV_poles": {
+     "kind": "collection",
+     "objects": [
+      "ENV_poles"
+     ]
+    }
+   },
+   "note": "85 mm exact side view, level camera (horizon centred), riders left third -> right two-thirds",
+   "other_sets": [],
+   "visible_nodes": {
+    "models/env.glb": {
+     "ENV_road": true,
+     "ENV_gutter": true,
+     "ENV_seawall": true,
+     "ENV_guardrail": true,
+     "ENV_poles": false,
+     "ENV_beach": true,
+     "ENV_headland_E": true,
+     "ENV_headland_W": true,
+     "ENV_land": true,
+     "ENV_land_far": true,
+     "ENV_proto_tetrapod": true,
+     "ENV_proto_grass": true,
+     "ENV_proto_weed": true,
+     "SHOT_pov_bank": false,
+     "SHOT_pov_poles": false,
+     "SHOT_pov_pole_parts": false
+    },
+    "models/veg_pov_proto.glb": {
+     "SHOT_pov_p_flea0": false,
+     "SHOT_pov_p_flea1": false,
+     "SHOT_pov_p_forb0": false,
+     "SHOT_pov_p_forb1": false,
+     "SHOT_pov_p_grass0": false,
+     "SHOT_pov_p_grass1": false,
+     "SHOT_pov_p_grass2": false,
+     "SHOT_pov_p_grass3": false,
+     "SHOT_pov_p_short0": false,
+     "SHOT_pov_p_short1": false,
+     "SHOT_pov_p_shrub0": false,
+     "SHOT_pov_p_shrub1": false,
+     "SHOT_pov_p_tree0": false,
+     "SHOT_pov_p_tree1": false,
+     "SHOT_pov_p_tree2": false
+    },
+    "models/s01_props.glb": {
+     "SHOT_s01_twig_BL00": false,
+     "SHOT_s01_twig_BL02": false,
+     "SHOT_s01_twig_BL03": false,
+     "SHOT_s01_twig_BL05": false,
+     "SHOT_s01_twig_BL06": false,
+     "SHOT_s01_twig_R00": false,
+     "SHOT_s01_twig_R02": false,
+     "SHOT_s01_twig_R04": false,
+     "SHOT_s01_twig_R06": false,
+     "SHOT_s01_twig_R08": false,
+     "SHOT_s01_twig_R10": false,
+     "SHOT_s01_twig_TL00": false,
+     "SHOT_s01_twig_TL01": false,
+     "SHOT_s01_twig_TL02": false,
+     "SHOT_s01_twig_TL03": false
+    }
+   },
+   "visible_instance_groups": {
+    "ENV_tetrapods": true,
+    "ENV_grass_verge": true,
+    "ENV_grass_verge_near": true,
+    "ENV_weeds_verge": true,
+    "ENV_grass_gutter": true,
+    "ENV_grass_kerb": true,
+    "ENV_grass_walk": true,
+    "ENV_weeds_walk": true,
+    "SHOT_pov_verge": false,
+    "SHOT_pov_verge_edge": false,
+    "SHOT_pov_slope": false,
+    "SHOT_pov_slope_shrubs": false,
+    "SHOT_pov_crest": false
+   },
+   "visible_arrays": {
+    "ENV_guardrail": true,
+    "ENV_poles": false,
+    "SHOT_pov_poles": false,
+    "SHOT_pov_pole_parts": false
+   },
+   "material_swaps": [
+    {
+     "file": null,
+     "node": null,
+     "to": "SHOT_sea_s02",
+     "source_object": "ENV_sea",
+     "slot": 0,
+     "note": "object is not in the exported files"
+    },
+    {
+     "file": null,
+     "node": null,
+     "to": "SHOT_sea_s02",
+     "source_object": "ENV_sea_far",
+     "slot": 0,
+     "note": "object is not in the exported files"
+    }
+   ]
+  },
+  "s03": {
+   "camera": {
+    "name": "SHOT_s03_cam",
+    "lens_mm": 24.0,
+    "sensor_width_mm": 36.0,
+    "sensor_height_mm": 24.0,
+    "sensor_fit": "HORIZONTAL",
+    "clip_start": 0.02,
+    "clip_end": 120000.0,
+    "shift": [
+     0.0,
+     0.0
+    ],
+    "dof": {
+     "use": true,
+     "focus_distance": 15.0,
+     "focus_object": null,
+     "fstop": 1.4,
+     "blades": 7,
+     "blade_rotation_deg": 12.0,
+     "ratio": 1.0
+    },
+    "parent": "ride_root",
+    "local": {
+     "location": [
+      -0.47,
+      0.0,
+      1.32
+     ],
+     "rotation_euler_deg": [
+      84.999997,
+      0.0,
+      -90.000003
+     ],
+     "rotation_mode": "XYZ"
+    },
+    "moving": true,
+    "matrix_world_blender_rows": [
+     [
+      0.002751,
+      0.088409,
+      -0.996081,
+      59.532665
+     ],
+     [
+      -0.999993,
+      -0.002158,
+      -0.002954,
+      -0.011152
+     ],
+     [
+      -0.002411,
+      0.996082,
+      0.088403,
+      1.323901
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "position": [
+     59.532665,
+     1.323901,
+     0.011152
+    ],
+    "quaternion": [
+     -0.030478,
+     -0.705404,
+     -0.032095,
+     0.707422
+    ],
+    "world_rotation_euler_deg": [
+     84.928266,
+     0.138148,
+     -89.842369
+    ],
+    "per_frame": {
+     "frames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+     ],
+     "position": [
+      [
+       59.532665,
+       1.323901,
+       0.011152
+      ],
+      [
+       59.705059,
+       1.32391,
+       0.0111
+      ],
+      [
+       59.877831,
+       1.323413,
+       0.009877
+      ],
+      [
+       60.04781,
+       1.32166,
+       0.007446
+      ],
+      [
+       60.21851,
+       1.319819,
+       0.00431
+      ],
+      [
+       60.389057,
+       1.317546,
+       0.001559
+      ],
+      [
+       60.563515,
+       1.316753,
+       -9.9e-05
+      ],
+      [
+       60.738087,
+       1.316635,
+       -0.00115
+      ],
+      [
+       60.911247,
+       1.316332,
+       -0.002605
+      ],
+      [
+       61.087921,
+       1.318226,
+       -0.004735
+      ],
+      [
+       61.262882,
+       1.32089,
+       -0.00705
+      ],
+      [
+       61.436573,
+       1.323519,
+       -0.008921
+      ],
+      [
+       61.60791,
+       1.324515,
+       -0.010151
+      ],
+      [
+       61.778362,
+       1.323763,
+       -0.010515
+      ],
+      [
+       61.950397,
+       1.32287,
+       -0.009522
+      ],
+      [
+       62.11861,
+       1.320149,
+       -0.007064
+      ],
+      [
+       62.288849,
+       1.317644,
+       -0.003951
+      ],
+      [
+       62.46183,
+       1.316478,
+       -0.001392
+      ],
+      [
+       62.635284,
+       1.316019,
+       0.000227
+      ],
+      [
+       62.810139,
+       1.316404,
+       0.001512
+      ],
+      [
+       62.983734,
+       1.316531,
+       0.003136
+      ],
+      [
+       63.160442,
+       1.318609,
+       0.005002
+      ],
+      [
+       63.335655,
+       1.321473,
+       0.006806
+      ],
+      [
+       63.507595,
+       1.323184,
+       0.008479
+      ],
+      [
+       63.681244,
+       1.324646,
+       0.009881
+      ],
+      [
+       63.853382,
+       1.324588,
+       0.010431
+      ],
+      [
+       64.025612,
+       1.323591,
+       0.009335
+      ],
+      [
+       64.195686,
+       1.321093,
+       0.006674
+      ],
+      [
+       64.366211,
+       1.318406,
+       0.003528
+      ],
+      [
+       64.540001,
+       1.317708,
+       0.000958
+      ],
+      [
+       64.710823,
+       1.316679,
+       -0.000969
+      ],
+      [
+       64.882973,
+       1.316056,
+       -0.002703
+      ],
+      [
+       65.056412,
+       1.316203,
+       -0.00444
+      ],
+      [
+       65.230301,
+       1.317335,
+       -0.00607
+      ],
+      [
+       65.40464,
+       1.319573,
+       -0.007702
+      ],
+      [
+       65.576546,
+       1.320991,
+       -0.009646
+      ],
+      [
+       65.751869,
+       1.323176,
+       -0.011511
+      ],
+      [
+       65.926369,
+       1.324602,
+       -0.012279
+      ],
+      [
+       66.09803,
+       1.323748,
+       -0.011171
+      ],
+      [
+       66.270599,
+       1.322102,
+       -0.008577
+      ],
+      [
+       66.442093,
+       1.319946,
+       -0.005653
+      ],
+      [
+       66.614944,
+       1.318941,
+       -0.003143
+      ],
+      [
+       66.785515,
+       1.317615,
+       -0.001031
+      ],
+      [
+       66.956818,
+       1.316345,
+       0.000771
+      ],
+      [
+       67.131996,
+       1.316967,
+       0.002136
+      ],
+      [
+       67.305046,
+       1.31763,
+       0.003307
+      ],
+      [
+       67.478905,
+       1.319066,
+       0.004868
+      ],
+      [
+       67.652657,
+       1.320891,
+       0.007118
+      ]
+     ],
+     "quaternion": [
+      [
+       -0.030478,
+       -0.705404,
+       -0.032095,
+       0.707422
+      ],
+      [
+       -0.03036,
+       -0.70588,
+       -0.032054,
+       0.706954
+      ],
+      [
+       -0.030263,
+       -0.706413,
+       -0.03193,
+       0.706432
+      ],
+      [
+       -0.029908,
+       -0.706968,
+       -0.031387,
+       0.705916
+      ],
+      [
+       -0.029705,
+       -0.707497,
+       -0.030841,
+       0.705418
+      ],
+      [
+       -0.029535,
+       -0.707961,
+       -0.030311,
+       0.704982
+      ],
+      [
+       -0.029804,
+       -0.708316,
+       -0.030322,
+       0.704614
+      ],
+      [
+       -0.030158,
+       -0.708554,
+       -0.030436,
+       0.704354
+      ],
+      [
+       -0.030496,
+       -0.708674,
+       -0.030405,
+       0.70422
+      ],
+      [
+       -0.031298,
+       -0.708647,
+       -0.030746,
+       0.704198
+      ],
+      [
+       -0.0319,
+       -0.708502,
+       -0.030914,
+       0.704309
+      ],
+      [
+       -0.03226,
+       -0.708246,
+       -0.030969,
+       0.704548
+      ],
+      [
+       -0.032253,
+       -0.707901,
+       -0.030748,
+       0.704904
+      ],
+      [
+       -0.032037,
+       -0.70748,
+       -0.030384,
+       0.705353
+      ],
+      [
+       -0.031846,
+       -0.706989,
+       -0.030189,
+       0.705862
+      ],
+      [
+       -0.031094,
+       -0.706506,
+       -0.029657,
+       0.706402
+      ],
+      [
+       -0.030487,
+       -0.706025,
+       -0.02941,
+       0.706919
+      ],
+      [
+       -0.030229,
+       -0.705585,
+       -0.029482,
+       0.707366
+      ],
+      [
+       -0.030127,
+       -0.705229,
+       -0.029646,
+       0.707719
+      ],
+      [
+       -0.030242,
+       -0.704968,
+       -0.030062,
+       0.707956
+      ],
+      [
+       -0.030238,
+       -0.704827,
+       -0.030475,
+       0.708079
+      ],
+      [
+       -0.030613,
+       -0.704797,
+       -0.031262,
+       0.708058
+      ],
+      [
+       -0.030868,
+       -0.704898,
+       -0.031851,
+       0.707921
+      ],
+      [
+       -0.03076,
+       -0.705125,
+       -0.032024,
+       0.707692
+      ],
+      [
+       -0.030776,
+       -0.705455,
+       -0.032301,
+       0.707349
+      ],
+      [
+       -0.030582,
+       -0.705876,
+       -0.03231,
+       0.706937
+      ],
+      [
+       -0.030428,
+       -0.706358,
+       -0.032156,
+       0.706469
+      ],
+      [
+       -0.030123,
+       -0.706864,
+       -0.031614,
+       0.706
+      ],
+      [
+       -0.02992,
+       -0.707345,
+       -0.031069,
+       0.705551
+      ],
+      [
+       -0.030089,
+       -0.707753,
+       -0.030931,
+       0.705141
+      ],
+      [
+       -0.03002,
+       -0.708079,
+       -0.030545,
+       0.704833
+      ],
+      [
+       -0.03021,
+       -0.708292,
+       -0.030348,
+       0.70462
+      ],
+      [
+       -0.030626,
+       -0.708379,
+       -0.030345,
+       0.704514
+      ],
+      [
+       -0.031097,
+       -0.708337,
+       -0.030466,
+       0.70453
+      ],
+      [
+       -0.031576,
+       -0.708169,
+       -0.03067,
+       0.704669
+      ],
+      [
+       -0.031772,
+       -0.707905,
+       -0.030556,
+       0.704931
+      ],
+      [
+       -0.03227,
+       -0.707517,
+       -0.030727,
+       0.70529
+      ],
+      [
+       -0.032541,
+       -0.707051,
+       -0.030777,
+       0.705743
+      ],
+      [
+       -0.032312,
+       -0.706552,
+       -0.030575,
+       0.706262
+      ],
+      [
+       -0.032025,
+       -0.70603,
+       -0.030531,
+       0.706799
+      ],
+      [
+       -0.031584,
+       -0.705543,
+       -0.030404,
+       0.70731
+      ],
+      [
+       -0.031326,
+       -0.705109,
+       -0.03046,
+       0.707752
+      ],
+      [
+       -0.03086,
+       -0.704774,
+       -0.03037,
+       0.708109
+      ],
+      [
+       -0.030528,
+       -0.704538,
+       -0.030458,
+       0.708355
+      ],
+      [
+       -0.030719,
+       -0.704402,
+       -0.030993,
+       0.708458
+      ],
+      [
+       -0.030755,
+       -0.704402,
+       -0.031295,
+       0.708444
+      ],
+      [
+       -0.030876,
+       -0.704522,
+       -0.031685,
+       0.708302
+      ],
+      [
+       -0.030888,
+       -0.704759,
+       -0.032071,
+       0.708048
+      ]
+     ],
+     "position_rel_travel": [
+      [
+       -0.467335,
+       1.323901,
+       0.011152
+      ],
+      [
+       -0.467729,
+       1.32391,
+       0.0111
+      ],
+      [
+       -0.467744,
+       1.323413,
+       0.009877
+      ],
+      [
+       -0.470553,
+       1.32166,
+       0.007446
+      ],
+      [
+       -0.47264,
+       1.319819,
+       0.00431
+      ],
+      [
+       -0.474881,
+       1.317546,
+       0.001559
+      ],
+      [
+       -0.473211,
+       1.316753,
+       -9.9e-05
+      ],
+      [
+       -0.471426,
+       1.316635,
+       -0.00115
+      ],
+      [
+       -0.471054,
+       1.316332,
+       -0.002605
+      ],
+      [
+       -0.467167,
+       1.318226,
+       -0.004735
+      ],
+      [
+       -0.464994,
+       1.32089,
+       -0.00705
+      ],
+      [
+       -0.464091,
+       1.323519,
+       -0.008921
+      ],
+      [
+       -0.465541,
+       1.324515,
+       -0.010151
+      ],
+      [
+       -0.467877,
+       1.323763,
+       -0.010515
+      ],
+      [
+       -0.468629,
+       1.32287,
+       -0.009522
+      ],
+      [
+       -0.473204,
+       1.320149,
+       -0.007064
+      ],
+      [
+       -0.475753,
+       1.317644,
+       -0.003951
+      ],
+      [
+       -0.475559,
+       1.316478,
+       -0.001392
+      ],
+      [
+       -0.474893,
+       1.316019,
+       0.000227
+      ],
+      [
+       -0.472825,
+       1.316404,
+       0.001512
+      ],
+      [
+       -0.472018,
+       1.316531,
+       0.003136
+      ],
+      [
+       -0.468098,
+       1.318609,
+       0.005002
+      ],
+      [
+       -0.465672,
+       1.321473,
+       0.006806
+      ],
+      [
+       -0.46652,
+       1.323184,
+       0.008479
+      ],
+      [
+       -0.465658,
+       1.324646,
+       0.009881
+      ],
+      [
+       -0.466308,
+       1.324588,
+       0.010431
+      ],
+      [
+       -0.466865,
+       1.323591,
+       0.009335
+      ],
+      [
+       -0.469579,
+       1.321093,
+       0.006674
+      ],
+      [
+       -0.471842,
+       1.318406,
+       0.003528
+      ],
+      [
+       -0.470839,
+       1.317708,
+       0.000958
+      ],
+      [
+       -0.472805,
+       1.316679,
+       -0.000969
+      ],
+      [
+       -0.473442,
+       1.316056,
+       -0.002703
+      ],
+      [
+       -0.472791,
+       1.316203,
+       -0.00444
+      ],
+      [
+       -0.47169,
+       1.317335,
+       -0.00607
+      ],
+      [
+       -0.470138,
+       1.319573,
+       -0.007702
+      ],
+      [
+       -0.47102,
+       1.320991,
+       -0.009646
+      ],
+      [
+       -0.468484,
+       1.323176,
+       -0.011511
+      ],
+      [
+       -0.466772,
+       1.324602,
+       -0.012279
+      ],
+      [
+       -0.467899,
+       1.323748,
+       -0.011171
+      ],
+      [
+       -0.468117,
+       1.322102,
+       -0.008577
+      ],
+      [
+       -0.469411,
+       1.319946,
+       -0.005653
+      ],
+      [
+       -0.469347,
+       1.318941,
+       -0.003143
+      ],
+      [
+       -0.471564,
+       1.317615,
+       -0.001031
+      ],
+      [
+       -0.473049,
+       1.316345,
+       0.000771
+      ],
+      [
+       -0.470658,
+       1.316967,
+       0.002136
+      ],
+      [
+       -0.470396,
+       1.31763,
+       0.003307
+      ],
+      [
+       -0.469324,
+       1.319066,
+       0.004868
+      ],
+      [
+       -0.46836,
+       1.320891,
+       0.007118
+      ]
+     ],
+     "note": "world transform per frame with riding motion gain = shots.*.motion; position_rel_travel = position minus the bike's travel (x0 + (frame-1) * per_frame_m) on x"
+    }
+   },
+   "x0": 60.0,
+   "frames": [
+    1,
+    48
+   ],
+   "motion_gain": 1.0,
+   "motion_blur": true,
+   "shutter": 0.5,
+   "sky_rot_deg": 105.0,
+   "sky_rot_is_override": false,
+   "cycles": {},
+   "world_cycles": {},
+   "film_exposure": 1.0,
+   "show": [
+    "SHOT_pov_env",
+    "SHOT_pov_tide"
+   ],
+   "hide": [
+    "SHOT_s01_props",
+    "SHOT_s01_tide",
+    "ENV_poles",
+    "ENV_grass_verge_near",
+    "ENV_grass_verge",
+    "ENV_weeds_verge",
+    "ENV_sea",
+    "ENV_sea_far",
+    "ENV_beach"
+   ],
+   "sets": [
+    {
+     "obj": "boy_shirt",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_belt",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_trousers",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_hair",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_hair_nape",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_hair_scalp",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_eyes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_body",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_blouse",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_blouse_trim",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_skirt",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_socks",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_shoes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_hair",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_hair_cap",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_eyes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_lashes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_shirt",
+     "attr": "visible_shadow",
+     "value": false
+    },
+    {
+     "obj": "girl_hair_cap",
+     "attr": "visible_shadow",
+     "value": false
+    },
+    {
+     "obj": "girl_hair",
+     "attr": "visible_shadow",
+     "value": false
+    },
+    {
+     "obj": "handlebar",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "stem",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "stem_clamp",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "bell",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "brake_lever_-1",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "brake_lever_1",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "brake_perch_-1",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "brake_perch_1",
+     "slot": 0,
+     "material": "SHOT_pov_chrome"
+    },
+    {
+     "obj": "boy_body",
+     "slot": 0,
+     "material": "SHOT_pov_boy_skin"
+    },
+    {
+     "obj": "girl_body",
+     "slot": 0,
+     "material": "SHOT_pov_girl_skin"
+    },
+    {
+     "obj": "boy_rig",
+     "action": "SHOT_s03_boy_ride"
+    },
+    {
+     "obj": "ENV_road",
+     "slot": 0,
+     "material": "SHOT_pov_asphalt"
+    },
+    {
+     "obj": "ENV_proto_tetrapod",
+     "slot": 0,
+     "material": "SHOT_pov_tetrapod"
+    }
+   ],
+   "resolved": {
+    "SHOT_pov_env": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_pov_bank",
+      "SHOT_pov_crest",
+      "SHOT_pov_haze",
+      "SHOT_pov_p_flea0",
+      "SHOT_pov_p_flea1",
+      "SHOT_pov_p_forb0",
+      "SHOT_pov_p_forb1",
+      "SHOT_pov_p_grass0",
+      "SHOT_pov_p_grass1",
+      "SHOT_pov_p_grass2",
+      "SHOT_pov_p_grass3",
+      "SHOT_pov_p_short0",
+      "SHOT_pov_p_short1",
+      "SHOT_pov_p_shrub0",
+      "SHOT_pov_p_shrub1",
+      "SHOT_pov_p_tree0",
+      "SHOT_pov_p_tree1",
+      "SHOT_pov_p_tree2",
+      "SHOT_pov_pole_parts",
+      "SHOT_pov_poles",
+      "SHOT_pov_slope",
+      "SHOT_pov_slope_shrubs",
+      "SHOT_pov_verge",
+      "SHOT_pov_verge_edge"
+     ]
+    },
+    "SHOT_pov_tide": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_pov_sea",
+      "SHOT_pov_sea_out"
+     ]
+    },
+    "SHOT_s01_props": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_s01_twig_BL00",
+      "SHOT_s01_twig_BL02",
+      "SHOT_s01_twig_BL03",
+      "SHOT_s01_twig_BL05",
+      "SHOT_s01_twig_BL06",
+      "SHOT_s01_twig_R00",
+      "SHOT_s01_twig_R02",
+      "SHOT_s01_twig_R04",
+      "SHOT_s01_twig_R06",
+      "SHOT_s01_twig_R08",
+      "SHOT_s01_twig_R10",
+      "SHOT_s01_twig_TL00",
+      "SHOT_s01_twig_TL01",
+      "SHOT_s01_twig_TL02",
+      "SHOT_s01_twig_TL03"
+     ]
+    },
+    "SHOT_s01_tide": {
+     "kind": "collection",
+     "objects": [
+      "SHOT_sea_tide",
+      "SHOT_sea_tide_out"
+     ]
+    },
+    "ENV_poles": {
+     "kind": "collection",
+     "objects": [
+      "ENV_poles"
+     ]
+    },
+    "ENV_grass_verge_near": {
+     "kind": "object",
+     "objects": [
+      "ENV_grass_verge_near"
+     ]
+    },
+    "ENV_grass_verge": {
+     "kind": "object",
+     "objects": [
+      "ENV_grass_verge"
+     ]
+    },
+    "ENV_weeds_verge": {
+     "kind": "object",
+     "objects": [
+      "ENV_weeds_verge"
+     ]
+    },
+    "ENV_sea": {
+     "kind": "collection",
+     "objects": [
+      "ENV_sea",
+      "ENV_sea_far"
+     ]
+    },
+    "ENV_sea_far": {
+     "kind": "object",
+     "objects": [
+      "ENV_sea_far"
+     ]
+    },
+    "ENV_beach": {
+     "kind": "object",
+     "objects": [
+      "ENV_beach"
+     ]
+    }
+   },
+   "note": "POV lens at bike_root (-0.470, 0, 1.320) = 0.53 m behind / 0.26 m below his eyes (torso uprighted 20 deg for s03; riders hidden from camera rays), 24 mm f/1.4 focused at 15 m, 5 deg down, riding on his torso (riding motion on: bike lean +-1 deg, bar steer +-1.2 deg, rise per stroke 3.5 mm, road vibration, gaze stabilised); elbows tucked at his sides, forearms in from the bottom corners to both hands on top of the grips, bar + bell between, all lens-blurred at the bottom, plus a depth-aware peripheral blur of the bottom edge and lower corners (on); sea left, poles + summer weeds right; arms re-solved for s03 (SHOT_s03_boy_ride); his shirt and the girl's head cast no shadow (s03 only, so both hands on the grips stay sunlit)",
+   "periph": {
+    "radius": 0.007,
+    "corner": 0.35,
+    "h_centre": 0.35,
+    "h_side": 0.6,
+    "side_exp": 2.0,
+    "gamma": 1.6,
+    "blades": 7,
+    "rotation_deg": 12.0,
+    "dof_share": 1.0,
+    "smooth": 0.006,
+    "dof_k": 0.00571429,
+    "focus": 15.0
+   },
+   "other_sets": [
+    {
+     "obj": "boy_shirt",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_belt",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_trousers",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_hair",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_hair_nape",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_hair_scalp",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_eyes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_body",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_blouse",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_blouse_trim",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_skirt",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_socks",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_shoes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_hair",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_hair_cap",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_eyes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "girl_lashes",
+     "attr": "visible_camera",
+     "value": false
+    },
+    {
+     "obj": "boy_shirt",
+     "attr": "visible_shadow",
+     "value": false
+    },
+    {
+     "obj": "girl_hair_cap",
+     "attr": "visible_shadow",
+     "value": false
+    },
+    {
+     "obj": "girl_hair",
+     "attr": "visible_shadow",
+     "value": false
+    },
+    {
+     "obj": "boy_rig",
+     "action": "SHOT_s03_boy_ride"
+    }
+   ],
+   "motion_samples": {
+    "frames": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48
+    ],
+    "bike_root_location": [
+     [
+      60.0,
+      0.010255,
+      0.001004
+     ],
+     [
+      60.172787,
+      0.009687,
+      0.000291
+     ],
+     [
+      60.345573,
+      0.008459,
+      -0.000114
+     ],
+     [
+      60.518364,
+      0.006655,
+      0.000333
+     ],
+     [
+      60.691151,
+      0.004397,
+      0.001021
+     ],
+     [
+      60.863937,
+      0.001839,
+      0.001181
+     ],
+     [
+      61.036724,
+      -0.000844,
+      0.00086
+     ],
+     [
+      61.209515,
+      -0.003469,
+      0.000458
+     ],
+     [
+      61.382301,
+      -0.005858,
+      -0.000844
+     ],
+     [
+      61.555088,
+      -0.007848,
+      -0.001768
+     ],
+     [
+      61.727875,
+      -0.009303,
+      -0.001007
+     ],
+     [
+      61.900665,
+      -0.010124,
+      0.000387
+     ],
+     [
+      62.073452,
+      -0.010255,
+      0.000947
+     ],
+     [
+      62.246239,
+      -0.009687,
+      0.000108
+     ],
+     [
+      62.419025,
+      -0.008459,
+      -0.000534
+     ],
+     [
+      62.591812,
+      -0.006655,
+      -0.000705
+     ],
+     [
+      62.764603,
+      -0.004397,
+      -0.000918
+     ],
+     [
+      62.937389,
+      -0.001839,
+      -0.000319
+     ],
+     [
+      63.110176,
+      0.000844,
+      0.000623
+     ],
+     [
+      63.282963,
+      0.003469,
+      0.000956
+     ],
+     [
+      63.455753,
+      0.005858,
+      0.000153
+     ],
+     [
+      63.62854,
+      0.007848,
+      -0.000464
+     ],
+     [
+      63.801327,
+      0.009303,
+      0.000482
+     ],
+     [
+      63.974113,
+      0.010124,
+      0.00132
+     ],
+     [
+      64.146904,
+      0.010255,
+      0.001255
+     ],
+     [
+      64.319687,
+      0.009687,
+      0.000602
+     ],
+     [
+      64.492477,
+      0.008459,
+      -0.000358
+     ],
+     [
+      64.665268,
+      0.006655,
+      -0.001337
+     ],
+     [
+      64.838051,
+      0.004397,
+      -0.002074
+     ],
+     [
+      65.010841,
+      0.001839,
+      -0.001149
+     ],
+     [
+      65.183624,
+      -0.000844,
+      0.00046
+     ],
+     [
+      65.356415,
+      -0.003469,
+      0.00073
+     ],
+     [
+      65.529205,
+      -0.005858,
+      7.8e-05
+     ],
+     [
+      65.701988,
+      -0.007848,
+      -0.000435
+     ],
+     [
+      65.874779,
+      -0.009303,
+      -7.6e-05
+     ],
+     [
+      66.047569,
+      -0.010124,
+      0.000255
+     ],
+     [
+      66.220352,
+      -0.010255,
+      0.000425
+     ],
+     [
+      66.393143,
+      -0.009687,
+      0.000967
+     ],
+     [
+      66.565926,
+      -0.008459,
+      0.000614
+     ],
+     [
+      66.738716,
+      -0.006655,
+      -0.000422
+     ],
+     [
+      66.911507,
+      -0.004397,
+      -0.000829
+     ],
+     [
+      67.08429,
+      -0.001839,
+      0.000125
+     ],
+     [
+      67.25708,
+      0.000844,
+      0.00135
+     ],
+     [
+      67.429871,
+      0.003469,
+      0.000992
+     ],
+     [
+      67.602654,
+      0.005858,
+      5e-05
+     ],
+     [
+      67.775444,
+      0.007848,
+      -0.000776
+     ],
+     [
+      67.948227,
+      0.009303,
+      -0.001577
+     ],
+     [
+      68.121017,
+      0.010124,
+      -0.001685
+     ]
+    ],
+    "bike_root_rotation_euler": [
+     [
+      0.018005,
+      -0.001487,
+      0.00688
+     ],
+     [
+      0.018634,
+      -0.00129,
+      0.004102
+     ],
+     [
+      0.017716,
+      0.000587,
+      0.001045
+     ],
+     [
+      0.015047,
+      -0.000719,
+      -0.002083
+     ],
+     [
+      0.011049,
+      -0.001083,
+      -0.005069
+     ],
+     [
+      0.006964,
+      -0.002369,
+      -0.00771
+     ],
+     [
+      0.00366,
+      0.000573,
+      -0.009825
+     ],
+     [
+      0.000662,
+      0.002327,
+      -0.011271
+     ],
+     [
+      -0.003057,
+      0.00095,
+      -0.011949
+     ],
+     [
+      -0.007592,
+      0.00375,
+      -0.011812
+     ],
+     [
+      -0.011964,
+      0.004197,
+      -0.010871
+     ],
+     [
+      -0.01533,
+      0.003601,
+      -0.009188
+     ],
+     [
+      -0.017585,
+      0.000979,
+      -0.00688
+     ],
+     [
+      -0.018651,
+      -0.001486,
+      -0.004102
+     ],
+     [
+      -0.017941,
+      -0.000626,
+      -0.001045
+     ],
+     [
+      -0.015139,
+      -0.004361,
+      0.002083
+     ],
+     [
+      -0.011091,
+      -0.005362,
+      0.005069
+     ],
+     [
+      -0.007178,
+      -0.003301,
+      0.00771
+     ],
+     [
+      -0.003857,
+      -0.001752,
+      0.009825
+     ],
+     [
+      -0.000447,
+      0.000383,
+      0.011271
+     ],
+     [
+      0.0036,
+      -0.000394,
+      0.011949
+     ],
+     [
+      0.007862,
+      0.002461,
+      0.011812
+     ],
+     [
+      0.011631,
+      0.003272,
+      0.010871
+     ],
+     [
+      0.014797,
+      0.000284,
+      0.009188
+     ],
+     [
+      0.017428,
+      0.000818,
+      0.00688
+     ],
+     [
+      0.018876,
+      0.000667,
+      0.004102
+     ],
+     [
+      0.018138,
+      0.001791,
+      0.001045
+     ],
+     [
+      0.015173,
+      0.00062,
+      -0.002083
+     ],
+     [
+      0.0112,
+      2e-05,
+      -0.005069
+     ],
+     [
+      0.007396,
+      0.003197,
+      -0.00771
+     ],
+     [
+      0.003824,
+      0.00113,
+      -0.009825
+     ],
+     [
+      -8e-06,
+      -0.000479,
+      -0.011271
+     ],
+     [
+      -0.004035,
+      -0.001487,
+      -0.011949
+     ],
+     [
+      -0.007742,
+      -0.00251,
+      -0.011812
+     ],
+     [
+      -0.011082,
+      -0.002897,
+      -0.010871
+     ],
+     [
+      -0.014445,
+      -0.005932,
+      -0.009188
+     ],
+     [
+      -0.017563,
+      -0.003068,
+      -0.00688
+     ],
+     [
+      -0.019166,
+      1.2e-05,
+      -0.004102
+     ],
+     [
+      -0.018239,
+      0.000387,
+      -0.001045
+     ],
+     [
+      -0.015202,
+      0.002632,
+      0.002083
+     ],
+     [
+      -0.011363,
+      0.003372,
+      0.005069
+     ],
+     [
+      -0.00749,
+      0.005286,
+      0.00771
+     ],
+     [
+      -0.003525,
+      0.002865,
+      0.009825
+     ],
+     [
+      0.00051,
+      7.5e-05,
+      0.011271
+     ],
+     [
+      0.004151,
+      0.001502,
+      0.011949
+     ],
+     [
+      0.007287,
+      -0.00069,
+      0.011812
+     ],
+     [
+      0.010572,
+      -0.001726,
+      0.010871
+     ],
+     [
+      0.01441,
+      -0.002244,
+      0.009188
+     ]
+    ],
+    "steer_angle": [
+     -0.017156,
+     -0.019681,
+     -0.020864,
+     -0.020626,
+     -0.018982,
+     -0.016044,
+     -0.012013,
+     -0.007163,
+     -0.001825,
+     0.003637,
+     0.008851,
+     0.013463,
+     0.017156,
+     0.019681,
+     0.020864,
+     0.020626,
+     0.018982,
+     0.016044,
+     0.012013,
+     0.007163,
+     0.001825,
+     -0.003637,
+     -0.008851,
+     -0.013463,
+     -0.017156,
+     -0.019681,
+     -0.020864,
+     -0.020626,
+     -0.018982,
+     -0.016044,
+     -0.012013,
+     -0.007163,
+     -0.001825,
+     0.003637,
+     0.008851,
+     0.013463,
+     0.017156,
+     0.019681,
+     0.020864,
+     0.020626,
+     0.018982,
+     0.016044,
+     0.012013,
+     0.007163,
+     0.001825,
+     -0.003637,
+     -0.008851,
+     -0.013463
+    ],
+    "ride_root_location": [
+     [
+      -0.002148,
+      -0.006875,
+      0.001865
+     ],
+     [
+      -0.00186,
+      -0.007295,
+      0.002502
+     ],
+     [
+      -0.001073,
+      -0.006875,
+      0.00247
+     ],
+     [
+      0.0,
+      -0.005744,
+      0.001783
+     ],
+     [
+      0.001072,
+      -0.004221,
+      0.000631
+     ],
+     [
+      0.001856,
+      -0.002653,
+      -0.000678
+     ],
+     [
+      0.002142,
+      -0.001248,
+      -0.001799
+     ],
+     [
+      0.001856,
+      0.0,
+      -0.002435
+     ],
+     [
+      0.001072,
+      0.001248,
+      -0.002416
+     ],
+     [
+      -0.0,
+      0.002653,
+      -0.001743
+     ],
+     [
+      -0.001073,
+      0.004221,
+      -0.000591
+     ],
+     [
+      -0.00186,
+      0.005744,
+      0.000732
+     ],
+     [
+      -0.002148,
+      0.006875,
+      0.001865
+     ],
+     [
+      -0.00186,
+      0.007295,
+      0.002502
+     ],
+     [
+      -0.001073,
+      0.006875,
+      0.00247
+     ],
+     [
+      -0.0,
+      0.005744,
+      0.001783
+     ],
+     [
+      0.001072,
+      0.004221,
+      0.000631
+     ],
+     [
+      0.001856,
+      0.002653,
+      -0.000678
+     ],
+     [
+      0.002142,
+      0.001248,
+      -0.001799
+     ],
+     [
+      0.001856,
+      -0.0,
+      -0.002435
+     ],
+     [
+      0.001072,
+      -0.001248,
+      -0.002416
+     ],
+     [
+      0.0,
+      -0.002653,
+      -0.001743
+     ],
+     [
+      -0.001073,
+      -0.004221,
+      -0.000591
+     ],
+     [
+      -0.00186,
+      -0.005744,
+      0.000732
+     ],
+     [
+      -0.002148,
+      -0.006875,
+      0.001865
+     ],
+     [
+      -0.00186,
+      -0.007295,
+      0.002502
+     ],
+     [
+      -0.001073,
+      -0.006875,
+      0.00247
+     ],
+     [
+      0.0,
+      -0.005744,
+      0.001783
+     ],
+     [
+      0.001072,
+      -0.004221,
+      0.000631
+     ],
+     [
+      0.001856,
+      -0.002653,
+      -0.000678
+     ],
+     [
+      0.002142,
+      -0.001248,
+      -0.001799
+     ],
+     [
+      0.001856,
+      0.0,
+      -0.002435
+     ],
+     [
+      0.001072,
+      0.001248,
+      -0.002416
+     ],
+     [
+      0.0,
+      0.002653,
+      -0.001743
+     ],
+     [
+      -0.001073,
+      0.004221,
+      -0.000591
+     ],
+     [
+      -0.00186,
+      0.005744,
+      0.000732
+     ],
+     [
+      -0.002148,
+      0.006875,
+      0.001865
+     ],
+     [
+      -0.00186,
+      0.007295,
+      0.002502
+     ],
+     [
+      -0.001073,
+      0.006875,
+      0.00247
+     ],
+     [
+      0.0,
+      0.005744,
+      0.001783
+     ],
+     [
+      0.001072,
+      0.004221,
+      0.000631
+     ],
+     [
+      0.001856,
+      0.002653,
+      -0.000678
+     ],
+     [
+      0.002142,
+      0.001248,
+      -0.001799
+     ],
+     [
+      0.001856,
+      -0.0,
+      -0.002435
+     ],
+     [
+      0.001072,
+      -0.001248,
+      -0.002416
+     ],
+     [
+      -0.0,
+      -0.002653,
+      -0.001743
+     ],
+     [
+      -0.001073,
+      -0.004221,
+      -0.000591
+     ],
+     [
+      -0.00186,
+      -0.005744,
+      0.000732
+     ]
+    ],
+    "ride_root_rotation_euler": [
+     [
+      -0.009951,
+      0.004363,
+      0.0
+     ],
+     [
+      -0.010559,
+      0.003779,
+      0.0
+     ],
+     [
+      -0.009951,
+      0.002182,
+      0.0
+     ],
+     [
+      -0.008313,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.006109,
+      -0.002182,
+      0.0
+     ],
+     [
+      -0.00384,
+      -0.003779,
+      0.0
+     ],
+     [
+      -0.001806,
+      -0.004363,
+      0.0
+     ],
+     [
+      0.0,
+      -0.003779,
+      0.0
+     ],
+     [
+      0.001806,
+      -0.002182,
+      0.0
+     ],
+     [
+      0.00384,
+      0.0,
+      0.0
+     ],
+     [
+      0.006109,
+      0.002182,
+      0.0
+     ],
+     [
+      0.008313,
+      0.003779,
+      0.0
+     ],
+     [
+      0.009951,
+      0.004363,
+      0.0
+     ],
+     [
+      0.010559,
+      0.003779,
+      0.0
+     ],
+     [
+      0.009951,
+      0.002182,
+      0.0
+     ],
+     [
+      0.008313,
+      0.0,
+      0.0
+     ],
+     [
+      0.006109,
+      -0.002182,
+      0.0
+     ],
+     [
+      0.00384,
+      -0.003779,
+      0.0
+     ],
+     [
+      0.001806,
+      -0.004363,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.003779,
+      0.0
+     ],
+     [
+      -0.001806,
+      -0.002182,
+      0.0
+     ],
+     [
+      -0.00384,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.006109,
+      0.002182,
+      0.0
+     ],
+     [
+      -0.008313,
+      0.003779,
+      0.0
+     ],
+     [
+      -0.009951,
+      0.004363,
+      0.0
+     ],
+     [
+      -0.010559,
+      0.003779,
+      0.0
+     ],
+     [
+      -0.009951,
+      0.002182,
+      0.0
+     ],
+     [
+      -0.008313,
+      -0.0,
+      0.0
+     ],
+     [
+      -0.006109,
+      -0.002182,
+      0.0
+     ],
+     [
+      -0.00384,
+      -0.003779,
+      0.0
+     ],
+     [
+      -0.001806,
+      -0.004363,
+      0.0
+     ],
+     [
+      0.0,
+      -0.003779,
+      0.0
+     ],
+     [
+      0.001806,
+      -0.002182,
+      0.0
+     ],
+     [
+      0.00384,
+      -0.0,
+      0.0
+     ],
+     [
+      0.006109,
+      0.002182,
+      0.0
+     ],
+     [
+      0.008313,
+      0.003779,
+      0.0
+     ],
+     [
+      0.009951,
+      0.004363,
+      0.0
+     ],
+     [
+      0.010559,
+      0.003779,
+      0.0
+     ],
+     [
+      0.009951,
+      0.002182,
+      0.0
+     ],
+     [
+      0.008313,
+      -0.0,
+      0.0
+     ],
+     [
+      0.006109,
+      -0.002182,
+      0.0
+     ],
+     [
+      0.00384,
+      -0.003779,
+      0.0
+     ],
+     [
+      0.001806,
+      -0.004363,
+      0.0
+     ],
+     [
+      -0.0,
+      -0.003779,
+      0.0
+     ],
+     [
+      -0.001806,
+      -0.002182,
+      0.0
+     ],
+     [
+      -0.00384,
+      0.0,
+      0.0
+     ],
+     [
+      -0.006109,
+      0.002182,
+      0.0
+     ],
+     [
+      -0.008313,
+      0.003779,
+      0.0
+     ]
+    ],
+    "signals": {
+     "c": [
+      0.0,
+      0.261799395,
+      0.52359879,
+      0.785398185,
+      1.04719758,
+      1.30899692,
+      1.57079637,
+      1.83259571,
+      2.09439516,
+      2.3561945,
+      2.61799383,
+      2.87979317,
+      3.14159274,
+      3.40339208,
+      3.66519141,
+      3.92699075,
+      4.18879032,
+      4.45058966,
+      4.71238899,
+      4.97418833,
+      5.23598766,
+      5.497787,
+      5.75958633,
+      6.02138615,
+      6.28318548,
+      6.54498482,
+      6.80678415,
+      7.06858349,
+      7.33038282,
+      7.59218216,
+      7.85398149,
+      8.11578083,
+      8.37758064,
+      8.6393795,
+      8.90117931,
+      9.16297817,
+      9.42477798,
+      9.6865778,
+      9.94837666,
+      10.2101765,
+      10.4719753,
+      10.7337751,
+      10.995574,
+      11.2573738,
+      11.5191727,
+      11.7809725,
+      12.0427723,
+      12.3045712
+     ],
+     "x": [
+      60.0,
+      60.1727867,
+      60.3455734,
+      60.518364,
+      60.6911507,
+      60.8639374,
+      61.0367241,
+      61.2095146,
+      61.3823013,
+      61.555088,
+      61.7278748,
+      61.9006653,
+      62.073452,
+      62.2462387,
+      62.4190254,
+      62.5918121,
+      62.7646027,
+      62.9373894,
+      63.1101761,
+      63.2829628,
+      63.4557533,
+      63.62854,
+      63.8013268,
+      63.9741135,
+      64.146904,
+      64.3196869,
+      64.4924774,
+      64.6652679,
+      64.8380508,
+      65.0108414,
+      65.1836243,
+      65.3564148,
+      65.5292053,
+      65.7019882,
+      65.8747787,
+      66.0475693,
+      66.2203522,
+      66.3931427,
+      66.5659256,
+      66.7387161,
+      66.9115067,
+      67.0842896,
+      67.2570801,
+      67.429863,
+      67.6026535,
+      67.775444,
+      67.9482269,
+      68.1210175
+     ],
+     "phi": [
+      0.0180927236,
+      0.0191986226,
+      0.018092718,
+      0.0151149891,
+      0.0111072008,
+      0.00698131183,
+      0.00328310486,
+      -4.63269378e-09,
+      -0.00328311627,
+      -0.00698132301,
+      -0.0111072129,
+      -0.0151149994,
+      -0.0180927254,
+      -0.0191986226,
+      -0.018092718,
+      -0.015114991,
+      -0.0111071998,
+      -0.00698131043,
+      -0.00328310509,
+      4.24434798e-09,
+      0.00328311441,
+      0.00698132068,
+      0.011107211,
+      0.015115004,
+      0.0180927254,
+      0.0191986226,
+      0.0180927161,
+      0.0151149891,
+      0.0111072017,
+      0.00698131276,
+      0.00328310719,
+      -2.39958653e-09,
+      -0.0032831186,
+      -0.00698131882,
+      -0.0111072157,
+      -0.0151149947,
+      -0.0180927236,
+      -0.0191986226,
+      -0.018092718,
+      -0.0151149845,
+      -0.0111072045,
+      -0.00698130764,
+      -0.00328310905,
+      6.38048991e-09,
+      0.00328311045,
+      0.00698132347,
+      0.0111072212,
+      0.0151149994
+     ],
+     "dlt": [
+      0.0171562824,
+      0.0196808781,
+      0.0208642539,
+      0.0206257645,
+      0.0189816635,
+      0.0160439946,
+      0.012012952,
+      0.00716324849,
+      0.00182537944,
+      -0.00363688404,
+      -0.00885129999,
+      -0.0134625146,
+      -0.0171562843,
+      -0.0196808781,
+      -0.0208642539,
+      -0.0206257645,
+      -0.0189816635,
+      -0.0160439927,
+      -0.0120129529,
+      -0.00716324942,
+      -0.00182538258,
+      0.00363688078,
+      0.0088512972,
+      0.0134625193,
+      0.0171562862,
+      0.0196808781,
+      0.0208642539,
+      0.0206257645,
+      0.0189816635,
+      0.0160439946,
+      0.0120129548,
+      0.00716325222,
+      0.00182537572,
+      -0.00363687775,
+      -0.00885130279,
+      -0.01346251,
+      -0.0171562843,
+      -0.0196808819,
+      -0.0208642539,
+      -0.0206257626,
+      -0.0189816654,
+      -0.0160439909,
+      -0.0120129576,
+      -0.0071632457,
+      -0.00182538887,
+      0.0036368845,
+      0.00885130931,
+      0.0134625146
+     ],
+     "psi": [
+      0.00687985495,
+      0.00410241447,
+      0.00104540086,
+      -0.00208285474,
+      -0.00506916735,
+      -0.00771002425,
+      -0.00982545596,
+      -0.0112712989,
+      -0.0119490223,
+      -0.0118124383,
+      -0.0108708572,
+      -0.00918844528,
+      -0.00687985402,
+      -0.00410241401,
+      -0.00104540132,
+      0.00208285381,
+      0.00506916828,
+      0.00771002471,
+      0.00982545596,
+      0.0112712989,
+      0.0119490214,
+      0.0118124392,
+      0.0108708581,
+      0.00918844249,
+      0.00687985308,
+      0.00410241308,
+      0.00104540028,
+      -0.00208285474,
+      -0.00506916689,
+      -0.00771002332,
+      -0.00982545502,
+      -0.0112712979,
+      -0.0119490223,
+      -0.0118124392,
+      -0.0108708562,
+      -0.00918844808,
+      -0.00687985448,
+      -0.00410240935,
+      -0.00104540202,
+      0.0020828587,
+      0.00506916502,
+      0.00771002658,
+      0.00982545409,
+      0.0112712998,
+      0.0119490214,
+      0.0118124383,
+      0.0108708544,
+      0.00918844528
+     ],
+     "yb": [
+      0.0102549614,
+      0.00968718063,
+      0.00845923461,
+      0.00665480504,
+      0.00439686235,
+      0.00183928071,
+      -0.000843645714,
+      -0.00346907787,
+      -0.00585809955,
+      -0.00784789957,
+      -0.00930287968,
+      -0.0101238834,
+      -0.0102549614,
+      -0.00968718063,
+      -0.00845923461,
+      -0.00665480597,
+      -0.00439686142,
+      -0.0018392799,
+      0.000843645423,
+      0.00346907764,
+      0.00585809816,
+      0.00784789864,
+      0.00930287875,
+      0.0101238834,
+      0.0102549614,
+      0.0096871797,
+      0.00845923368,
+      0.00665480504,
+      0.00439686282,
+      0.00183928141,
+      -0.000843643851,
+      -0.00346907624,
+      -0.00585810095,
+      -0.00784789771,
+      -0.00930288061,
+      -0.0101238824,
+      -0.0102549614,
+      -0.00968717877,
+      -0.00845923461,
+      -0.00665480271,
+      -0.00439686421,
+      -0.00183927815,
+      0.00084364228,
+      0.00346907927,
+      0.00585809536,
+      0.0078479005,
+      0.00930288155,
+      0.0101238834
+     ],
+     "tht": [
+      0.0043633231,
+      0.00377874845,
+      0.00218166132,
+      -1.90726906e-10,
+      -0.00218166178,
+      -0.00377874845,
+      -0.0043633231,
+      -0.00377874868,
+      -0.00218166108,
+      5.20321043e-11,
+      0.00218166108,
+      0.00377874821,
+      0.0043633231,
+      0.00377874845,
+      0.00218166155,
+      6.06811323e-10,
+      -0.00218166248,
+      -0.00377874891,
+      -0.0043633231,
+      -0.00377874868,
+      -0.00218166225,
+      -1.2656548e-09,
+      0.00218165992,
+      0.00377874961,
+      0.0043633231,
+      0.00377874798,
+      0.00218166108,
+      -1.56096316e-10,
+      -0.00218166132,
+      -0.00377874821,
+      -0.0043633231,
+      -0.00377874938,
+      -0.00218165969,
+      -2.58334176e-09,
+      0.00218166248,
+      0.00377874682,
+      0.0043633231,
+      0.00377874658,
+      0.00218166201,
+      -2.99959857e-09,
+      -0.00218166015,
+      -0.00377874961,
+      -0.0043633231,
+      -0.00377874798,
+      -0.00218166457,
+      2.60160532e-10,
+      0.00218166504,
+      0.00377874821
+     ],
+     "bob": [
+      0.00303109037,
+      0.00350000011,
+      0.00303108757,
+      0.00174999749,
+      -2.91858049e-09,
+      -0.00175000227,
+      -0.00303109037,
+      -0.00350000011,
+      -0.00303108734,
+      -0.00174999761,
+      2.39009523e-09,
+      0.0017500018,
+      0.0030310906,
+      0.00350000011,
+      0.00303108757,
+      0.00174999807,
+      -3.53054008e-09,
+      -0.00175000273,
+      -0.00303109037,
+      -0.00350000011,
+      -0.00303108781,
+      -0.00174999854,
+      1.33312461e-09,
+      0.00175000378,
+      0.00303109083,
+      0.00350000011,
+      0.00303108734,
+      0.00174999749,
+      -2.47356935e-09,
+      -0.0017500018,
+      -0.00303108967,
+      -0.00350000011,
+      -0.00303108664,
+      -0.00174999947,
+      3.6140142e-09,
+      0.00174999994,
+      0.00303109037,
+      0.00350000011,
+      0.00303108781,
+      0.00174999551,
+      -1.41659884e-09,
+      -0.00175000378,
+      -0.0030310892,
+      -0.00350000011,
+      -0.00303108897,
+      -0.00174999749,
+      5.89490368e-09,
+      0.00175000192
+     ],
+     "sur": [
+      0.00200000009,
+      0.00173205079,
+      0.000999999931,
+      -8.74227774e-11,
+      -0.00100000005,
+      -0.00173205079,
+      -0.00200000009,
+      -0.00173205079,
+      -0.000999999815,
+      2.38497607e-11,
+      0.000999999815,
+      0.00173205056,
+      0.00200000009,
+      0.00173205079,
+      0.00100000005,
+      2.78141843e-10,
+      -0.0010000004,
+      -0.00173205091,
+      -0.00200000009,
+      -0.00173205091,
+      -0.00100000028,
+      -5.80133441e-10,
+      0.000999999349,
+      0.00173205126,
+      0.00200000009,
+      0.00173205056,
+      0.000999999815,
+      -7.15492804e-11,
+      -0.000999999931,
+      -0.00173205067,
+      -0.00200000009,
+      -0.00173205114,
+      -0.000999999233,
+      -1.18411658e-09,
+      0.0010000004,
+      0.00173204998,
+      0.00200000009,
+      0.00173204986,
+      0.00100000028,
+      -1.37491474e-09,
+      -0.000999999349,
+      -0.00173205126,
+      -0.00200000009,
+      -0.00173205056,
+      -0.00100000133,
+      1.19248805e-10,
+      0.00100000156,
+      0.00173205067
+     ],
+     "zv": [
+      0.00100416306,
+      0.000290878466,
+      -0.000113780952,
+      0.000332533062,
+      0.00102102291,
+      0.0011809303,
+      0.000860427623,
+      0.000458261988,
+      -0.000844437687,
+      -0.00176813209,
+      -0.00100743631,
+      0.000387339445,
+      0.000947342312,
+      0.000107668922,
+      -0.000534452498,
+      -0.000704516598,
+      -0.000918250822,
+      -0.000319492479,
+      0.000622778025,
+      0.000956045173,
+      0.000153022265,
+      -0.000463647477,
+      0.000481879804,
+      0.00131960877,
+      0.00125458359,
+      0.000602487125,
+      -0.000357828423,
+      -0.00133745756,
+      -0.00207413873,
+      -0.00114892598,
+      0.000459755771,
+      0.000729677209,
+      7.80749615e-05,
+      -0.000435495225,
+      -7.58634997e-05,
+      0.000255438703,
+      0.000425182458,
+      0.000967371918,
+      0.00061414385,
+      -0.000422441371,
+      -0.000829166675,
+      0.000124634578,
+      0.00135037489,
+      0.000991729437,
+      4.972237e-05,
+      -0.000775570457,
+      -0.00157689233,
+      -0.00168484414
+     ],
+     "thv": [
+      -0.00148715614,
+      -0.00129013311,
+      0.000586823327,
+      -0.000718871364,
+      -0.00108259334,
+      -0.00236864877,
+      0.000573441794,
+      0.00232686498,
+      0.000950493559,
+      0.0037501608,
+      0.00419655163,
+      0.00360111194,
+      0.000978691969,
+      -0.00148608885,
+      -0.000626151275,
+      -0.00436058035,
+      -0.00536226016,
+      -0.00330092083,
+      -0.00175219215,
+      0.000382655067,
+      -0.00039427806,
+      0.00246143201,
+      0.00327194738,
+      0.000283557252,
+      0.000817911583,
+      0.000666511885,
+      0.00179127988,
+      0.000619998958,
+      1.99786409e-05,
+      0.0031966411,
+      0.00112962816,
+      -0.000479334267,
+      -0.00148747768,
+      -0.00251018,
+      -0.00289662508,
+      -0.00593180582,
+      -0.00306796026,
+      1.17827731e-05,
+      0.000387392327,
+      0.00263168826,
+      0.00337224361,
+      0.00528573943,
+      0.00286450516,
+      7.52931228e-05,
+      0.00150153902,
+      -0.000689989189,
+      -0.00172599941,
+      -0.00224446901
+     ],
+     "phv": [
+      -8.76271515e-05,
+      -0.000564424903,
+      -0.00037645665,
+      -6.83322578e-05,
+      -5.85360613e-05,
+      -1.68123661e-05,
+      0.000376671465,
+      0.000662024075,
+      0.000225713884,
+      -0.000610485149,
+      -0.000857131497,
+      -0.000215096792,
+      0.000507322431,
+      0.000547327683,
+      0.000152203851,
+      -2.36814685e-05,
+      1.58351377e-05,
+      -0.000196385401,
+      -0.000573491619,
+      -0.000446884107,
+      0.000317174941,
+      0.000880259089,
+      0.000523830357,
+      -0.000317841594,
+      -0.00066490582,
+      -0.000322405947,
+      4.51557316e-05,
+      5.77753017e-05,
+      9.24004853e-05,
+      0.000414913404,
+      0.000540652021,
+      -8.18186072e-06,
+      -0.000752366206,
+      -0.000761100149,
+      2.55069281e-05,
+      0.000669895904,
+      0.000529953686,
+      3.26048321e-05,
+      -0.000145959391,
+      -8.68425632e-05,
+      -0.000255497347,
+      -0.000509011792,
+      -0.000241585833,
+      0.000510366866,
+      0.000867689145,
+      0.000305558875,
+      -0.00053479441,
+      -0.000704899663
+     ],
+     "wl": [
+      -0.000564640679,
+      -0.000498896174,
+      -0.000438037154,
+      -0.000382554455,
+      -0.000332748634,
+      -0.000288726966,
+      -0.000250405341,
+      -0.000217514782,
+      -0.000189612678,
+      -0.000166097976,
+      -0.000146230494,
+      -0.000129153603,
+      -0.000113919697,
+      -9.95179871e-05,
+      -8.49037606e-05,
+      -6.90285888e-05,
+      -5.08705998e-05,
+      -2.94641559e-05,
+      -3.9282213e-06,
+      2.65073249e-05,
+      6.24780077e-05,
+      0.0001044643,
+      0.00015277497,
+      0.000207534453,
+      0.000268674863,
+      0.000335932506,
+      0.00040884933,
+      0.000486779027,
+      0.000568897754,
+      0.000654219475,
+      0.000741615018,
+      0.000829835248,
+      0.00091753673,
+      0.00100331043,
+      0.00108571223,
+      0.00116329396,
+      0.00123463594,
+      0.00129837822,
+      0.00135325128,
+      0.00139810517,
+      0.00143193523,
+      0.00145390606,
+      0.00146337098,
+      0.00145988795,
+      0.00144323055,
+      0.0014133947,
+      0.00137060042,
+      0.00131528871
+     ],
+     "wp": [
+      -0.000417483971,
+      -0.000411423185,
+      -0.00040289195,
+      -0.000392857735,
+      -0.000382237253,
+      -0.000371858769,
+      -0.000362428662,
+      -0.000354503165,
+      -0.000348466536,
+      -0.000344516389,
+      -0.000342656771,
+      -0.000342699059,
+      -0.00034427084,
+      -0.000346832385,
+      -0.000349700102,
+      -0.000352075847,
+      -0.000353081501,
+      -0.000351797062,
+      -0.000347300956,
+      -0.000338711165,
+      -0.000325225556,
+      -0.000306159782,
+      -0.000280981476,
+      -0.000249339297,
+      -0.000211085804,
+      -0.00016629319,
+      -0.000115261217,
+      -5.85169983e-05,
+      3.19345622e-06,
+      6.89216831e-05,
+      0.000137540716,
+      0.000207775796,
+      0.000278240681,
+      0.000347478577,
+      0.000414005888,
+      0.000476357702,
+      0.000533133163,
+      0.000583039306,
+      0.000624931476,
+      0.000657849596,
+      0.000681048434,
+      0.000694020651,
+      0.000696512812,
+      0.000688532717,
+      0.000670348178,
+      0.000642477651,
+      0.000605672598,
+      0.000560892455
+     ],
+     "wy": [
+      -0.000407067477,
+      -0.000489625614,
+      -0.000568213698,
+      -0.000642045517,
+      -0.000710392138,
+      -0.000772592088,
+      -0.00082806038,
+      -0.000876296137,
+      -0.000916889054,
+      -0.000949524634,
+      -0.000973987335,
+      -0.000990162953,
+      -0.000998038682,
+      -0.000997702242,
+      -0.000989338616,
+      -0.000973226735,
+      -0.000949732959,
+      -0.000919304555,
+      -0.000882461492,
+      -0.000839787477,
+      -0.000791919418,
+      -0.000739537354,
+      -0.000683352584,
+      -0.000624096603,
+      -0.000562509114,
+      -0.000499326503,
+      -0.000435270718,
+      -0.000371038332,
+      -0.000307290291,
+      -0.000244642753,
+      -0.000183658703,
+      -0.000124840692,
+      -6.86248968e-05,
+      -1.53764468e-05,
+      3.46138368e-05,
+      8.11312784e-05,
+      0.000124037702,
+      0.000163270422,
+      0.000198839713,
+      0.000230825055,
+      0.000259370077,
+      0.000284676324,
+      0.000306996051,
+      0.00032662414,
+      0.000343889289,
+      0.000359144731,
+      0.000372758514,
+      0.000385103689
+     ]
+    },
+    "note": "Blender axes; values evaluated by Blender's drivers, for checking a port of ride_motion"
+   },
+   "visible_nodes": {
+    "models/env.glb": {
+     "ENV_road": true,
+     "ENV_gutter": true,
+     "ENV_seawall": true,
+     "ENV_guardrail": true,
+     "ENV_poles": false,
+     "ENV_beach": false,
+     "ENV_headland_E": true,
+     "ENV_headland_W": true,
+     "ENV_land": true,
+     "ENV_land_far": true,
+     "ENV_proto_tetrapod": true,
+     "ENV_proto_grass": true,
+     "ENV_proto_weed": true,
+     "SHOT_pov_bank": true,
+     "SHOT_pov_poles": true,
+     "SHOT_pov_pole_parts": true
+    },
+    "models/veg_pov_proto.glb": {
+     "SHOT_pov_p_flea0": true,
+     "SHOT_pov_p_flea1": true,
+     "SHOT_pov_p_forb0": true,
+     "SHOT_pov_p_forb1": true,
+     "SHOT_pov_p_grass0": true,
+     "SHOT_pov_p_grass1": true,
+     "SHOT_pov_p_grass2": true,
+     "SHOT_pov_p_grass3": true,
+     "SHOT_pov_p_short0": true,
+     "SHOT_pov_p_short1": true,
+     "SHOT_pov_p_shrub0": true,
+     "SHOT_pov_p_shrub1": true,
+     "SHOT_pov_p_tree0": true,
+     "SHOT_pov_p_tree1": true,
+     "SHOT_pov_p_tree2": true
+    },
+    "models/s01_props.glb": {
+     "SHOT_s01_twig_BL00": false,
+     "SHOT_s01_twig_BL02": false,
+     "SHOT_s01_twig_BL03": false,
+     "SHOT_s01_twig_BL05": false,
+     "SHOT_s01_twig_BL06": false,
+     "SHOT_s01_twig_R00": false,
+     "SHOT_s01_twig_R02": false,
+     "SHOT_s01_twig_R04": false,
+     "SHOT_s01_twig_R06": false,
+     "SHOT_s01_twig_R08": false,
+     "SHOT_s01_twig_R10": false,
+     "SHOT_s01_twig_TL00": false,
+     "SHOT_s01_twig_TL01": false,
+     "SHOT_s01_twig_TL02": false,
+     "SHOT_s01_twig_TL03": false
+    }
+   },
+   "visible_instance_groups": {
+    "ENV_tetrapods": true,
+    "ENV_grass_verge": false,
+    "ENV_grass_verge_near": false,
+    "ENV_weeds_verge": false,
+    "ENV_grass_gutter": true,
+    "ENV_grass_kerb": true,
+    "ENV_grass_walk": true,
+    "ENV_weeds_walk": true,
+    "SHOT_pov_verge": true,
+    "SHOT_pov_verge_edge": true,
+    "SHOT_pov_slope": true,
+    "SHOT_pov_slope_shrubs": true,
+    "SHOT_pov_crest": true
+   },
+   "visible_arrays": {
+    "ENV_guardrail": true,
+    "ENV_poles": false,
+    "SHOT_pov_poles": true,
+    "SHOT_pov_pole_parts": true
+   },
+   "material_swaps": [
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "handlebar",
+     "slot": 0
+    },
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "stem",
+     "slot": 0
+    },
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "stem_clamp",
+     "slot": 0
+    },
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "bell",
+     "slot": 0
+    },
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "brake_lever_-1",
+     "slot": 0
+    },
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "brake_lever_1",
+     "slot": 0
+    },
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "brake_perch_-1",
+     "slot": 0
+    },
+    {
+     "file": "models/bike.glb",
+     "node": "steer_pivot__bike_chrome__SHOT_pov_chrome",
+     "from": "bike_chrome",
+     "to": "SHOT_pov_chrome",
+     "source_object": "brake_perch_1",
+     "slot": 0
+    },
+    {
+     "file": null,
+     "node": null,
+     "to": "SHOT_pov_boy_skin",
+     "source_object": "boy_body",
+     "slot": 0,
+     "note": "object is not in the exported files"
+    },
+    {
+     "file": null,
+     "node": null,
+     "to": "SHOT_pov_girl_skin",
+     "source_object": "girl_body",
+     "slot": 0,
+     "note": "object is not in the exported files"
+    },
+    {
+     "file": "models/env.glb",
+     "node": "ENV_road",
+     "from": "ENV_asphalt",
+     "to": "SHOT_pov_asphalt",
+     "source_object": "ENV_road",
+     "slot": 0
+    },
+    {
+     "file": "models/env.glb",
+     "node": "ENV_proto_tetrapod",
+     "from": "ENV_concrete_tetrapod",
+     "to": "SHOT_pov_tetrapod",
+     "source_object": "ENV_proto_tetrapod",
+     "slot": 0
+    }
+   ]
+  }
+ },
+ "bike": {
+  "file": "models/bike.glb",
+  "wheel_radius": 0.33,
+  "wheelbase": 1.096,
+  "wheel_turns_per_crank_turn": 2.000004,
+  "crank_angle_formula": "c = s / (2 * wheel_radius) rad, s = distance travelled (two wheel turns per crank turn)",
+  "steer_axis_blender": [
+   -0.309086,
+   0.0,
+   0.951034
+  ],
+  "steer_axis_three": [
+   -0.309086,
+   0.951034,
+   -0.0
+  ],
+  "steer_note": "steer_pivot is rotated about steer_axis (through its origin) by angle a; right turn = negative a in Blender (driver: -g*dlt). In three.js: steer_pivot.quaternion.setFromAxisAngle(steer_axis_three, a)",
+  "spin_axis_blender": [
+   0,
+   1,
+   0
+  ],
+  "spin_note": "crank, pedals and wheels turn about their local Blender +Y, which is local -Z in the glb: three.js node.rotation.z = -angle_blender. Forward travel = positive Blender angle on wheels and crank; pedals counter-rotate (pedal angle = -crank angle) to stay level",
+  "rest_pose_in_glb": "bike_root at the origin, steer 0, crank / pedal / wheel angles 0 (pedal_R forward at 3 o'clock), kickstand folded",
+  "action_values": {
+   "frame": 1,
+   "values_at_frame": {
+    "crank": 0.0,
+    "pedal_L": 0.0,
+    "pedal_R": 0.0,
+    "wheel_front": 0.0,
+    "wheel_rear": 0.0
+   },
+   "rate_per_frame": {
+    "crank": 0.261799,
+    "pedal_L": -0.261799,
+    "pedal_R": -0.261799,
+    "wheel_front": 0.523599,
+    "wheel_rear": 0.523599
+   }
+  },
+  "kickstand": {
+   "folded_rot_y": 0.139626,
+   "deployed_rot_y": -1.692969,
+   "note": "Blender local Y rotation of the kickstand node; three.js rotation.z = -value"
+  },
+  "rig_rest_local_blender": {
+   "bike_root": {
+    "parent": null,
+    "location": [
+     0,
+     0,
+     0
+    ],
+    "rotation_euler": [
+     0,
+     0,
+     0
+    ]
+   },
+   "steer_pivot": {
+    "parent": "bike_root",
+    "location": [
+     0.352,
+     0.0,
+     0.64
+    ],
+    "rotation_euler": [
+     0,
+     0,
+     0
+    ]
+   },
+   "crank": {
+    "parent": "bike_root",
+    "location": [
+     -0.044,
+     0.0,
+     0.272
+    ],
+    "rotation_euler": [
+     0,
+     0,
+     0
+    ]
+   },
+   "pedal_L": {
+    "parent": "crank",
+    "location": [
+     -0.17,
+     0.14,
+     0.0
+    ],
+    "rotation_euler": [
+     0,
+     0,
+     0
+    ]
+   },
+   "pedal_R": {
+    "parent": "crank",
+    "location": [
+     0.17,
+     -0.14,
+     0.0
+    ],
+    "rotation_euler": [
+     0,
+     0,
+     0
+    ]
+   },
+   "wheel_front": {
+    "parent": "steer_pivot",
+    "location": [
+     0.196,
+     0.0,
+     -0.31
+    ],
+    "rotation_euler": [
+     0,
+     0,
+     0
+    ]
+   },
+   "wheel_rear": {
+    "parent": "bike_root",
+    "location": [
+     -0.548,
+     0.0,
+     0.33
+    ],
+    "rotation_euler": [
+     0,
+     0,
+     0
+    ]
+   },
+   "kickstand": {
+    "parent": "bike_root",
+    "location": [
+     -0.207918,
+     0.062,
+     0.268864
+    ],
+    "rotation_euler": [
+     0.0,
+     0.139626,
+     0.0
+    ]
+   }
+  },
+  "ride_root": {
+   "parent": "bike_root",
+   "props": {
+    "variant": "sit",
+    "loop_frames": "24",
+    "speed_m_per_s": "4.1469023027385274"
+   }
+  },
+  "mesh_nodes": {
+   "bike_root__bike_black_plastic": {
+    "material": "bike_black_plastic",
+    "source_objects": [
+     "ring_lock",
+     "ring_lock_body"
+    ]
+   },
+   "bike_root__bike_cable": {
+    "material": "bike_cable",
+    "source_objects": [
+     "cable_rear"
+    ]
+   },
+   "bike_root__bike_chrome": {
+    "material": "bike_chrome",
+    "source_objects": [
+     "frame_headset_0",
+     "frame_headset_1",
+     "frame_seat_clamp",
+     "seat_post",
+     "fender_stays_rear",
+     "band_brake_cover",
+     "rack_frame",
+     "rack_slats",
+     "rack_rail_1",
+     "rack_strut_1",
+     "rack_rail_-1",
+     "rack_strut_-1",
+     "rear_reflector_bracket",
+     "rear_reflector_housing"
+    ]
+   },
+   "bike_root__bike_paint": {
+    "material": "bike_paint",
+    "source_objects": [
+     "frame_seat_tube",
+     "frame_head_tube",
+     "frame_down_tube",
+     "frame_upper_tube",
+     "frame_bb_shell",
+     "frame_chainstay_L",
+     "frame_seatstay_L",
+     "frame_dropout_L",
+     "frame_chainstay_R",
+     "frame_seatstay_R",
+     "frame_dropout_R",
+     "frame_chainstay_bridge",
+     "frame_seatstay_bridge",
+     "fender_rear",
+     "chain_guard",
+     "chain_guard_boss__src",
+     "chain_guard_boss2"
+    ]
+   },
+   "bike_root__bike_reflector": {
+    "material": "bike_reflector",
+    "source_objects": [
+     "rear_reflector"
+    ]
+   },
+   "bike_root__bike_rusty": {
+    "material": "bike_rusty",
+    "source_objects": [
+     "frame_seat_bolt",
+     "axle_rear",
+     "axle_nut_rear_1",
+     "axle_nut_rear_-1",
+     "chain",
+     "chain_guard_screws",
+     "kickstand_mount"
+    ]
+   },
+   "bike_root__bike_saddle": {
+    "material": "bike_saddle",
+    "source_objects": [
+     "saddle"
+    ]
+   },
+   "bike_root__bike_steel": {
+    "material": "bike_steel",
+    "source_objects": [
+     "saddle_clamp",
+     "saddle_spring_1",
+     "saddle_spring_-1",
+     "saddle_rails",
+     "fender_mount_rear",
+     "fender_mount_rear_low",
+     "band_brake_drum",
+     "band_brake_arm",
+     "band_brake_stop",
+     "rack_clip",
+     "rack_clip_hinge",
+     "rack_clip_spring_1",
+     "rack_clip_spring_-1",
+     "cable_clips"
+    ]
+   },
+   "crank__bike_chrome": {
+    "material": "bike_chrome",
+    "source_objects": [
+     "crank_arm_-1",
+     "crank_boss_-1",
+     "crank_arm_1",
+     "crank_boss_1"
+    ]
+   },
+   "crank__bike_steel": {
+    "material": "bike_steel",
+    "source_objects": [
+     "chainring",
+     "chainring_spider",
+     "crank_axle"
+    ]
+   },
+   "kickstand__bike_rusty": {
+    "material": "bike_rusty",
+    "source_objects": [
+     "kickstand_leg_1",
+     "kickstand_foot",
+     "kickstand_spring"
+    ]
+   },
+   "pedal_L__bike_grip": {
+    "material": "bike_grip",
+    "source_objects": [
+     "pedal_block_1"
+    ]
+   },
+   "pedal_L__bike_reflector_amber": {
+    "material": "bike_reflector_amber",
+    "source_objects": [
+     "pedal_reflector_1_1",
+     "pedal_reflector_1_-1"
+    ]
+   },
+   "pedal_L__bike_steel": {
+    "material": "bike_steel",
+    "source_objects": [
+     "pedal_axle_1"
+    ]
+   },
+   "pedal_R__bike_grip": {
+    "material": "bike_grip",
+    "source_objects": [
+     "pedal_block_-1"
+    ]
+   },
+   "pedal_R__bike_reflector_amber": {
+    "material": "bike_reflector_amber",
+    "source_objects": [
+     "pedal_reflector_-1_1",
+     "pedal_reflector_-1_-1"
+    ]
+   },
+   "pedal_R__bike_steel": {
+    "material": "bike_steel",
+    "source_objects": [
+     "pedal_axle_-1"
+    ]
+   },
+   "steer_pivot__bike_black_plastic": {
+    "material": "bike_black_plastic",
+    "source_objects": [
+     "bell_base",
+     "bell_lever",
+     "dynamo_body"
+    ]
+   },
+   "steer_pivot__bike_cable": {
+    "material": "bike_cable",
+    "source_objects": [
+     "cable_front",
+     "cable_rear_upper"
+    ]
+   },
+   "steer_pivot__bike_chrome": {
+    "material": "bike_chrome",
+    "source_objects": [
+     "basket_rings",
+     "basket_rim",
+     "basket_wires",
+     "basket_stays",
+     "basket_bracket",
+     "basket_bracket_plate",
+     "dynamo_cap",
+     "headlight",
+     "fender_stays_front",
+     "brake_front_arm_1",
+     "brake_front_arm_-1"
+    ]
+   },
+   "steer_pivot__bike_chrome__SHOT_pov_chrome": {
+    "material": "bike_chrome",
+    "source_objects": [
+     "stem",
+     "stem_clamp",
+     "handlebar",
+     "brake_perch_1",
+     "brake_lever_1",
+     "brake_perch_-1",
+     "brake_lever_-1",
+     "bell"
+    ]
+   },
+   "steer_pivot__bike_grip": {
+    "material": "bike_grip",
+    "source_objects": [
+     "grip_1",
+     "grip_flange_1",
+     "grip_-1",
+     "grip_flange_-1",
+     "brake_front_pad_1",
+     "brake_front_pad_-1"
+    ]
+   },
+   "steer_pivot__bike_lamp_lens": {
+    "material": "bike_lamp_lens",
+    "source_objects": [
+     "headlight_lens"
+    ]
+   },
+   "steer_pivot__bike_paint": {
+    "material": "bike_paint",
+    "source_objects": [
+     "fork_crown",
+     "fork_steerer",
+     "fork_blade_1",
+     "fork_blade_-1",
+     "fender_front",
+     "fork_end_1",
+     "fork_end_-1"
+    ]
+   },
+   "steer_pivot__bike_rusty": {
+    "material": "bike_rusty",
+    "source_objects": [
+     "axle_front",
+     "axle_nut_front_1",
+     "axle_nut_front_-1"
+    ]
+   },
+   "steer_pivot__bike_steel": {
+    "material": "bike_steel",
+    "source_objects": [
+     "stem_locknut",
+     "dynamo_roller",
+     "dynamo_bracket",
+     "fender_mount_front",
+     "brake_front_bolt"
+    ]
+   },
+   "wheel_front__bike_chrome": {
+    "material": "bike_chrome",
+    "source_objects": [
+     "wheel_front_rim",
+     "wheel_front_hub",
+     "wheel_front_flange_1",
+     "wheel_front_flange_-1",
+     "wheel_front_spokes"
+    ]
+   },
+   "wheel_front__bike_steel": {
+    "material": "bike_steel",
+    "source_objects": [
+     "wheel_front_valve"
+    ]
+   },
+   "wheel_front__bike_tire": {
+    "material": "bike_tire",
+    "source_objects": [
+     "wheel_front_tire"
+    ]
+   },
+   "wheel_rear__bike_chrome": {
+    "material": "bike_chrome",
+    "source_objects": [
+     "wheel_rear_rim",
+     "wheel_rear_hub",
+     "wheel_rear_flange_1",
+     "wheel_rear_flange_-1",
+     "wheel_rear_spokes"
+    ]
+   },
+   "wheel_rear__bike_steel": {
+    "material": "bike_steel",
+    "source_objects": [
+     "wheel_rear_valve",
+     "wheel_rear_sprocket"
+    ]
+   },
+   "wheel_rear__bike_tire": {
+    "material": "bike_tire",
+    "source_objects": [
+     "wheel_rear_tire"
+    ]
+   }
+  }
+ },
+ "ride_motion": {
+  "gain_properties": {
+   "SHOT_motion": "g: 0 in the saved file, shots.s03.motion_gain = 1",
+   "SHOT_motion_vib": 1.0
+  },
+  "constants_source": {
+   "roll": 1.0,
+   "roll_lag": 15.0,
+   "roll_h3": 0.1,
+   "steer": 1.2,
+   "steer_lag": 35.0,
+   "yaw": 1.0,
+   "hip": 0.85,
+   "torso": -0.45,
+   "seat_z": 0.95,
+   "seat_x": -0.28,
+   "bob": 0.0035,
+   "bob_lag": 15.0,
+   "surge": 0.002,
+   "pitch": 0.25,
+   "pitch_lag": 0.0,
+   "gaze": [
+    0.7,
+    0.55,
+    0.55
+   ],
+   "gaze_vib": 0.6,
+   "wander": [
+    0.0015,
+    0.04,
+    0.06
+   ],
+   "road": [
+    [
+     2.9,
+     0.0015
+    ],
+    [
+     1.7,
+     0.0012
+    ],
+    [
+     1.07,
+     0.0009
+    ],
+    [
+     0.66,
+     0.000675
+    ],
+    [
+     0.43,
+     0.00045
+    ]
+   ],
+   "road_roll": [
+    [
+     1.3,
+     0.03
+    ],
+    [
+     0.79,
+     0.021
+    ]
+   ],
+   "head_vib": 0.55,
+   "wheelbase": 1.096,
+   "seed": 1403
+  },
+  "drivers": {
+   "SHOT_ride_motion": [
+    {
+     "data_path": "[\"c\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "(frame-1.0000)*0.261799388",
+     "variables": []
+    },
+    {
+     "data_path": "[\"x\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "x0+(frame-1.0)*0.172787596",
+     "variables": [
+      {
+       "name": "x0",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_x0\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"phi\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.017453293*(cos(c-0.261799)+0.1000*cos(3.0*(c-0.261799)))",
+     "variables": [
+      {
+       "name": "c",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"c\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"dlt\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.020943951*cos(c-0.610865)",
+     "variables": [
+      {
+       "name": "c",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"c\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"psi\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "-0.011994665*sin(c-0.610865)",
+     "variables": [
+      {
+       "name": "c",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"c\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"yb\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.007916479*cos(c-0.610865)-0.006573076*sin(c-0.610865)",
+     "variables": [
+      {
+       "name": "c",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"c\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"tht\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.004363323*cos(2.0*(c-0.000000))",
+     "variables": [
+      {
+       "name": "c",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"c\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"bob\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.003500000*cos(2.0*(c-0.261799))",
+     "variables": [
+      {
+       "name": "c",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"c\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"sur\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.002000000*cos(2.0*(c-0.000000))",
+     "variables": [
+      {
+       "name": "c",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"c\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"zv\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.0005612*sin(x*2.16662+1.9970)-0.0005269*sin(x*3.69599+0.8670)-0.0008974*sin(x*5.87214+4.6354)+0.0003263*sin(x*9.51998+2.4663)-0.0000688*sin(x*14.61206+1.9347)",
+     "variables": [
+      {
+       "name": "x",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"x\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"thv\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "-0.0025384*cos(x*2.16662+1.9970)-0.0019674*cos(x*3.69599+0.8670)+0.0001253*cos(x*5.87214+4.6354)+0.0010783*cos(x*9.51998+2.4663)-0.0008115*cos(x*14.61206+1.9347)",
+     "variables": [
+      {
+       "name": "x",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"x\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"phv\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.0005236*sin(x*4.83322+1.8507)+0.0003665*sin(x*7.95340+4.2270)",
+     "variables": [
+      {
+       "name": "x",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"x\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "[\"wl\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.0015000*(0.75*sin(frame*0.06411+5.288)+0.25*sin(frame*0.15325+0.969))",
+     "variables": []
+    },
+    {
+     "data_path": "[\"wp\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.0006981*(0.75*sin(frame*0.08976+3.965)+0.25*sin(frame*0.19040+6.075))",
+     "variables": []
+    },
+    {
+     "data_path": "[\"wy\"]",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "0.0010472*(0.75*sin(frame*0.07140+3.495)+0.25*sin(frame*0.13368+3.332))",
+     "variables": []
+    }
+   ],
+   "bike_root": [
+    {
+     "data_path": "location",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "x0 + (frame - 1.0) * 0.1727876",
+     "variables": [
+      {
+       "name": "x0",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_x0\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "rotation_euler",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "g*(phi+gv*phv)",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "phi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phi\"]"
+      },
+      {
+       "name": "phv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phv\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "g*gv*thv",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "thv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"thv\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "g*psi",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "psi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"psi\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "location",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "g*yb",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "yb",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"yb\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "location",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "g*gv*zv",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "zv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"zv\"]"
+      }
+     ]
+    }
+   ],
+   "steer_pivot": [
+    {
+     "data_path": "rotation_axis_angle",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "-g*dlt",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "dlt",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"dlt\"]"
+      }
+     ]
+    }
+   ],
+   "ride_root": [
+    {
+     "data_path": "rotation_euler",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "-0.550000*g*phi",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "phi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phi\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "g*tht",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "tht",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"tht\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "location",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "g*(sur-0.280000*(1.0-cos(tht))-0.950000*cos(0.550000*phi)*sin(tht))",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "phi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phi\"]"
+      },
+      {
+       "name": "tht",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"tht\"]"
+      },
+      {
+       "name": "sur",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"sur\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "location",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "g*(0.142500*sin(phi)-0.950000*sin(0.550000*phi))",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "phi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phi\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "location",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "g*(bob+0.950000*(1.0-cos(0.550000*phi)*cos(tht))-0.280000*sin(tht))",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "phi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phi\"]"
+      },
+      {
+       "name": "tht",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"tht\"]"
+      },
+      {
+       "name": "bob",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"bob\"]"
+      }
+     ]
+    }
+   ],
+   "SHOT_s03_cam": [
+    {
+     "data_path": "delta_location",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "-0.594000*g*gv*thv",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "thv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"thv\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "delta_location",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "g*(wl+0.594000*gv*phv)",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "phv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phv\"]"
+      },
+      {
+       "name": "wl",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"wl\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "delta_location",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "-0.450000*g*gv*(zv+0.470000*thv)",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "zv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"zv\"]"
+      },
+      {
+       "name": "thv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"thv\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "g*(-0.315000*phi-0.780000*gv*phv)",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "phi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phi\"]"
+      },
+      {
+       "name": "phv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"phv\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "g*(wp-0.550000*tht-0.780000*gv*thv)",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "gv",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion_vib\"]"
+      },
+      {
+       "name": "tht",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"tht\"]"
+      },
+      {
+       "name": "thv",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"thv\"]"
+      },
+      {
+       "name": "wp",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"wp\"]"
+      }
+     ]
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "g*(wy-0.550000*psi)",
+     "variables": [
+      {
+       "name": "g",
+       "type": "SINGLE_PROP",
+       "id": "Scene",
+       "id_type": "SCENE",
+       "data_path": "[\"SHOT_motion\"]"
+      },
+      {
+       "name": "psi",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"psi\"]"
+      },
+      {
+       "name": "wy",
+       "type": "SINGLE_PROP",
+       "id": "SHOT_ride_motion",
+       "id_type": "OBJECT",
+       "data_path": "[\"wy\"]"
+      }
+     ]
+    }
+   ]
+  },
+  "note": "SHOT_ride_motion holds the signals as driven custom properties (c = crank angle since the right push peak, x = bike travel in metres, frame = frame number at 24 fps); the transform drivers on bike_root, steer_pivot, ride_root and the lens combine them. Expressions are Blender simple expressions (radians, metres, Blender axes)"
+ },
+ "pov_constants_source": {
+  "POV_WIND": {
+   "dir_deg": -75.0,
+   "speed": 3.2,
+   "scale": 0.11,
+   "lean": 4.0,
+   "gust": 9.0,
+   "flutter": 2.2,
+   "fhz": 0.9
+  },
+  "POV_ROAD": {
+   "crack": [
+    0.42,
+    0.52
+   ],
+   "wear_a": [
+    0.41,
+    0.53
+   ],
+   "wear_b": [
+    0.31,
+    0.47
+   ],
+   "sand": 0.8,
+   "snakes": [
+    [
+     -1.05,
+     1.3
+    ],
+    [
+     -3.32,
+     4.7
+    ],
+    [
+     -5.55,
+     8.1
+    ],
+    [
+     0.22,
+     11.9
+    ]
+   ],
+   "snake_w": [
+    0.026,
+    0.03
+   ],
+   "trans_len": 8.5,
+   "trans_p": 0.6,
+   "patch": [
+    5.5,
+    2.1,
+    0.1
+   ]
+  },
+  "S03_CHROME": {
+   "objs": [
+    "handlebar",
+    "stem",
+    "stem_clamp",
+    "bell",
+    "brake_lever_-1",
+    "brake_lever_1",
+    "brake_perch_-1",
+    "brake_perch_1"
+   ],
+   "base": [
+    [
+     0.56,
+     0.56,
+     0.555
+    ],
+    [
+     0.64,
+     0.64,
+     0.635
+    ]
+   ],
+   "streak": [
+    0.78,
+    0.78,
+    0.775
+   ],
+   "rough": [
+    0.11,
+    0.07
+   ],
+   "polish": 0.05,
+   "tarnish": 0.18
+  },
+  "POV_HAZE_SIGMA": 0.000285714286,
+  "POV_HAZE_COL": [
+   0.62,
+   0.74,
+   0.86
+  ],
+  "POV_HAZE_TOP": 45.0,
+  "POV_X_DENSE": [
+   35.0,
+   155.0
+  ],
+  "POV_POLE_Y": -8.25,
+  "POV_POLE_AHEAD": 17.5,
+  "POV_BANK_H": 2.0,
+  "TIDE_SEA_Z": -1.5,
+  "S03_EYE": [
+   0.224,
+   0.0,
+   1.495
+  ],
+  "S03_EYE_BACK": 0.694
+ },
+ "s01_twig_sway": {
+  "drivers": {
+   "SHOT_s01_twig_R00": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.03506*sin(frame*0.15843+5.724) + 0.01227*sin(frame*0.37547+5.143)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.02104*sin(frame*0.13149+5.143) + 0.00877*sin(frame*0.45432+5.724)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_R02": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.02690*sin(frame*0.12885+2.592) + 0.00942*sin(frame*0.30537+2.599)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01614*sin(frame*0.10694+2.599) + 0.00673*sin(frame*0.36949+2.592)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_R04": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.03907*sin(frame*0.13483+3.558) + 0.01368*sin(frame*0.31954+2.243)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.02344*sin(frame*0.11191+2.243) + 0.00977*sin(frame*0.38664+3.558)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_R06": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.03101*sin(frame*0.10173+5.834) + 0.01085*sin(frame*0.24111+2.166)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01860*sin(frame*0.08444+2.166) + 0.00775*sin(frame*0.29174+5.834)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_R08": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.03410*sin(frame*0.14265+4.972) + 0.01194*sin(frame*0.33808+1.054)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.02046*sin(frame*0.11840+1.054) + 0.00853*sin(frame*0.40907+4.972)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_R10": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.04295*sin(frame*0.08902+0.238) + 0.01503*sin(frame*0.21098+1.262)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.02577*sin(frame*0.07389+1.262) + 0.01074*sin(frame*0.25529+0.238)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_BL00": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.02452*sin(frame*0.11973+3.822) + 0.00858*sin(frame*0.28377+3.112)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01471*sin(frame*0.09938+3.112) + 0.00613*sin(frame*0.34336+3.822)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_BL02": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.02574*sin(frame*0.15452+0.622) + 0.00901*sin(frame*0.36621+2.351)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01544*sin(frame*0.12825+2.351) + 0.00643*sin(frame*0.44311+0.622)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_BL03": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.03205*sin(frame*0.16005+1.694) + 0.01122*sin(frame*0.37933+5.244)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01923*sin(frame*0.13284+5.244) + 0.00801*sin(frame*0.45898+1.694)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_BL05": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.02782*sin(frame*0.16038+2.186) + 0.00974*sin(frame*0.38011+1.227)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01669*sin(frame*0.13312+1.227) + 0.00695*sin(frame*0.45993+2.186)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_BL06": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.04252*sin(frame*0.10168+5.027) + 0.01488*sin(frame*0.24099+0.223)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.02551*sin(frame*0.08440+0.223) + 0.01063*sin(frame*0.29159+5.027)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_TL00": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.02911*sin(frame*0.09568+1.235) + 0.01019*sin(frame*0.22677+4.609)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01746*sin(frame*0.07942+4.609) + 0.00728*sin(frame*0.27439+1.235)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_TL01": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.03188*sin(frame*0.15958+1.647) + 0.01116*sin(frame*0.37820+2.724)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.01913*sin(frame*0.13245+2.724) + 0.00797*sin(frame*0.45762+1.647)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_TL02": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.04513*sin(frame*0.08914+5.817) + 0.01579*sin(frame*0.21126+1.599)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.02708*sin(frame*0.07398+1.599) + 0.01128*sin(frame*0.25562+5.817)",
+     "variables": []
+    }
+   ],
+   "SHOT_s01_twig_TL03": [
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 1,
+     "type": "SCRIPTED",
+     "expression": "0.04204*sin(frame*0.11527+5.092) + 0.01471*sin(frame*0.27318+2.213)",
+     "variables": []
+    },
+    {
+     "data_path": "delta_rotation_euler",
+     "index": 2,
+     "type": "SCRIPTED",
+     "expression": "0.02522*sin(frame*0.09567+2.213) + 0.01051*sin(frame*0.33055+5.092)",
+     "variables": []
+    }
+   ]
+  },
+  "note": "delta_rotation_euler (Blender local Y and Z of each twig object, radians) as a function of frame"
+ },
+ "files": {
+  "bike": "models/bike.glb",
+  "env": "models/env.glb",
+  "veg_pov_proto": "models/veg_pov_proto.glb",
+  "s01_props": "models/s01_props.glb",
+  "instances": "scenes/instances.json"
+ }
+}
